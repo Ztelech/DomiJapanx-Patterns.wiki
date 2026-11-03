@@ -13,8 +13,8 @@ Finalmente, el sistema contará con un motor de notificaciones que avisará auto
 
 <b>Fuera del Alcance</b>
 
-Se dejará fuera la implementación de pasarelas de pago reales y los módulos complejos de cierre de caja o reportes de ventas.
+Se dejará fuera la implementación de pasarelas de pago reales.
 
-Esta delimitación se hace con el fin de priorizar la arquitectura del menú, el ensamblaje de combos y el sistema de notificaciones, asegurando así al menos tres áreas con variación o cambio frecuente donde se aplicarán y justificarán los patrones de diseño.
+Esta delimitación se hace con el fin de priorizar la arquitectura del menú, el ensamblaje de combos y el sistema de notificaciones, al igual que un sistema básico de reporte de ventas, asegurando así al menos cuatro áreas con variación o cambio frecuente donde se aplicarán y justificarán los patrones de diseño.
 
 </div> 
