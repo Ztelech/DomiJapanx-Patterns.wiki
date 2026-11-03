@@ -3,4 +3,4 @@ Este proyecto es un sistema integral de gestión de pedidos para una cafetería 
 Este grupo es conformado por 
 @Ztelech-Jeff Kenneth Maldonado Algarra 
 @danielsebastianlinares87-Daniel Sebastián Linares Martinez 
-@Brendam16-
+@Brendam16-Brenda Madeleine Martinez Enriquez 
