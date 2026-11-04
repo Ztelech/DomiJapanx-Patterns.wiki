@@ -22,5 +22,4 @@ Al asentarnos al contexto de una cafetería es necesario el poder definir los re
 | RF-18 | Asignación y control de mesas | El software debe permitir asociar los pedidos a un identificador único (como un número de mesa) para facilitar la logística del mesero. | Alta |
 | RF-19 | Historial de cierres de caja | El software debe almacenar y permitir la consulta de los reportes de ventas y cierres de caja generados en fechas anteriores. | Baja |
 | RF-20 | Gestión de permisos y accesos | El software debe permitir al administrador asignar y modificar los roles de los empleados registrados para controlar el acceso al sistema. | Media |
-
 |@ztelech / @brendam16 / @danielsebastianlinares87|jeffk-maldonadoa@unilibre.edu.co / brendam-martineze@unilibre.edu.co / danielsebastianlinares87@gmail.com|
