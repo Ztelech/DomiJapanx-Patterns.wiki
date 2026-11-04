@@ -1,4 +1,4 @@
-| Nro | Descripción | Tipo | Criterio de verificación | Usuario Funcional | CORREO - EMAIL |
+| Nro |           Descripción            | Tipo | Criterio de verificación | Usuario Funcional | CORREO - EMAIL |
 |---|---|---|---|---|---|
 | RNF01 | El tiempo de respuesta de la interfaz gráfica ante cualquier acción del jugador (como jugar o robar una carta) no debe superar 1 segundo. | No funcional | hduhehddhdjjhj| @ztelech / @brendam16 / @danielsebastianlinares87| [jeffk-maldonadoa@unilibre.edu.co](mailto:jeffk-maldonadoa@unilibre.edu.co) / [brendam-martineze@unilibre.edu.co](mailto:brendam-martineze@unilibre.edu.co) / [danielsebastianlinares87@gmail.com](mailto:danielsebastianlinares87@gmail.com)| 
 | RNF02 | El tiempo de respuesta de la interfaz gráfica ante cualquier acción del jugador (como jugar o robar una carta) no debe superar 1 segundo. | No funcional | hduhehddhdjjhj| @ztelech / @brendam16 / @danielsebastianlinares87| [jeffk-maldonadoa@unilibre.edu.co](mailto:jeffk-maldonadoa@unilibre.edu.co) / [brendam-martineze@unilibre.edu.co](mailto:brendam-martineze@unilibre.edu.co) / [danielsebastianlinares87@gmail.com](mailto:danielsebastianlinares87@gmail.com)| 
