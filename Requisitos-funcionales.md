@@ -19,7 +19,6 @@ Al asentarnos al contexto de una cafetería es necesario el poder definir los re
 | RF-15 | Ejecución del cierre de caja | El software debe procesar y consolidar todas las transacciones de la jornada para emitir el cierre de caja oficial. | Alta |
 | RF-16 | Cálculo automático de totales | El software debe calcular y actualizar el costo total del pedido de manera automática según los productos bases y sus adiciones. | Alta |
 | RF-17 | Gestión del catálogo de productos | El software debe permitir al administrador modificar y eliminar los diferentes tipos de producto del menú configurable. | Media |
-| RF-18 | Asignación y control de mesas | El software debe permitir asociar los pedidos a un identificador único (como un número de mesa) para facilitar la logística del mesero. | Alta |
-| RF-19 | Historial de cierres de caja | El software debe almacenar y permitir la consulta de los reportes de ventas y cierres de caja generados en fechas anteriores. | Baja |
-| RF-20 | Gestión de permisos y accesos | El software debe permitir al administrador asignar y modificar los roles de los empleados registrados para controlar el acceso al sistema. | Media |
+| RF-18 | Historial de cierres de caja | El software debe almacenar y permitir la consulta de los reportes de ventas y cierres de caja generados en fechas anteriores. | Baja |
+| RF-19 | Gestión de permisos y accesos | El software debe permitir al administrador asignar y modificar los roles de los empleados registrados para controlar el acceso al sistema. | Media |
 |@ztelech / @brendam16 / @danielsebastianlinares87|jeffk-maldonadoa@unilibre.edu.co / brendam-martineze@unilibre.edu.co / danielsebastianlinares87@gmail.com|
