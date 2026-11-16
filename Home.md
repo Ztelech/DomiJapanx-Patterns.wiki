@@ -1,7 +1,7 @@
 <div>
 <b>Descripción General</b>
 
-Este proyecto es un sistema integral de gestión de pedidos para una cafetería o restaurante, desarrollado en Java.
+Este proyecto es un sistema integral de gestión de pedidos para un restaurante Japones, desarrollado en Java.
 
 El núcleo del sistema permite la creación de un menú configurable con productos personalizables, donde las adiciones modifican dinámicamente el precio y la descripción de platos y bebidas.
 
