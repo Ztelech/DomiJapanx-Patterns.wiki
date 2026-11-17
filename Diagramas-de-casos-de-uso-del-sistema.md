@@ -1,7 +1,6 @@
 # Algunos de los diagramas desarrollados se mostraran a continuación:
- <img width="615" height="325" alt="image" src="https://github.com/user-attachments/assets/58a1589e-e273-406c-bb17-2b93f53ed39e" />
-<img width="543" height="283" alt="image" src="https://github.com/user-attachments/assets/e09fbdef-2833-452e-91cc-7696ee5e9922" />
-<img width="928" height="427" alt="image" src="https://github.com/user-attachments/assets/2fa33ad5-3a18-40ca-a364-1682d4cd09fd" />
-<img width="913" height="438" alt="image" src="https://github.com/user-attachments/assets/da570db0-60e4-481d-ad00-25cf18906316" />
-<img width="920" height="661" alt="image" src="https://github.com/user-attachments/assets/7dbc0435-234a-41b7-b37c-a6b4907fc314" />
-<img width="889" height="622" alt="image" src="https://github.com/user-attachments/assets/047f4ac3-3cef-497f-b476-ec9995025491" />
+<img width="1557" height="741" alt="image" src="https://github.com/user-attachments/assets/40a37669-37d4-442d-b115-f92fdefd0208" />
+<img width="1484" height="625" alt="image" src="https://github.com/user-attachments/assets/713a4ce4-6aef-4f52-ae80-b28bf15a244e" />
+<img width="1451" height="779" alt="image" src="https://github.com/user-attachments/assets/19b44b55-f1a2-4200-ad8e-f04324efe5c4" />
+<img width="1162" height="720" alt="image" src="https://github.com/user-attachments/assets/ff6e68fe-e48c-4bae-a741-589d1d681d50" />
+<img width="1133" height="691" alt="image" src="https://github.com/user-attachments/assets/c030ff0d-ad46-46b0-b757-b0fb0f07d3f1" />
