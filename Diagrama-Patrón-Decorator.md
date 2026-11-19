@@ -57,3 +57,4 @@ classDiagram
     note for ToppingTempura "Rol: ConcreteDecorator"
     note for PedidoController "Rol: Client (vía Command)"
 ```
+Se usó Gemini para traducir el diagrama de clases del patrón Decorator que se había hecho anteriormente en Visual Paradigm a código Mermaid y así poder visualizarlo directamente en la Wiki de GitHub.
