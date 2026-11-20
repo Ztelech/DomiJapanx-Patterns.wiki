@@ -54,3 +54,5 @@ classDiagram
     note for HistorialComandos "Rol: Invoker"
     note for Pedido "Rol: Receiver"
     note for PedidoController "Rol: Client"
+```
+Se usó Gemini para traducir el diagrama de clases del patrón Command que se había hecho anteriormente en Visual Paradigm a código Mermaid y así poder visualizarlo directamente en la Wiki de GitHub.
