@@ -3,133 +3,168 @@ classDiagram
     direction TB
 
     %% ==========================================
-    %% CAPA CONTROLADOR / INVOKER (COMMAND)
+    %% CAPA CONTROLADOR (MVC + INVOKER COMMAND)
     %% ==========================================
     namespace controlador {
         class PedidoController {
             -modelo: Pedido
             -vista: IVista
             -historial: HistorialComandos
-            +crearPedido()
-            +ejecutarComando(Comando c)
-            +deshacerUltimaAccion()
-            +avanzarEstadoPedido()
-            +actualizarVista()
+            +iniciar() void
+            +crearRolloMaki(String nombre, double precioBase, boolean conTempura, int extrasSalsaAnguila) Producto
+            +crearComboBentoBox() Combo
+            +agregarProducto(Producto p) void
+            +deshacerUltimaAccion() void
+            +aplicarDescuento(DescuentoStrategy d) void
+            +avanzarEstado() void
+            +cancelarPedido() void
+            +actualizar(Pedido p) void
         }
-        
-        %% Patrón Command (Historial e Invocador)
+
         class HistorialComandos {
-            -pilaComandos: Stack~Comando~
-            +guardarComando(Comando c)
-            +deshacerUltimo()
+            -historial: Stack~Comando~
+            +guardarComando(Comando c) void
+            +deshacerUltimo() boolean
+            +hayComandosParaDeshacer() boolean
+            +getCantidadComandos() int
+            +limpiar() void
         }
     }
 
     %% ==========================================
-    %% CAPA VISTA
+    %% CAPA VISTA (MVC)
     %% ==========================================
     namespace vista {
         class IVista {
             <<interface>>
-            +mostrarMenu()
-            +mostrarDetallePedido(Pedido p)
-            +mostrarAlertaNotificacion(String msj)
+            +mostrarMenu() void
+            +mostrarDetallePedido(Pedido p) void
+            +mostrarAlertaNotificacion(String msj) void
         }
+
         class ConsolaView {
-            +mostrarMenu()
-            +mostrarDetallePedido(Pedido p)
-            +mostrarAlertaNotificacion(String msj)
+            +mostrarMenu() void
+            +mostrarDetallePedido(Pedido p) void
+            +mostrarAlertaNotificacion(String msj) void
         }
+
         class GuiView {
-            +mostrarMenu()
-            +mostrarDetallePedido(Pedido p)
-            +mostrarAlertaNotificacion(String msj)
+            -ventana: JFrame
+            -areaPedido: JTextArea
+            -accionAvanzar: Runnable
+            -accionCancelar: Runnable
+            -accionDeshacer: Runnable
+            +setAcciones(Runnable avanzar, Runnable cancelar, Runnable deshacer) void
+            +mostrarMenu() void
+            +mostrarDetallePedido(Pedido p) void
+            +mostrarAlertaNotificacion(String msj) void
+        }
+
+        class FormatoPedido {
+            ~carta()$ String
+            ~detalle(Pedido p)$ String
         }
     }
 
     %% ==========================================
-    %% CAPA MODELO (Lógica y Patrones)
+    %% CAPA MODELO (NÚCLEO Y 6 PATRONES)
     %% ==========================================
     namespace modelo {
-        
-        %% 1. Patrón Command (Comandos concretos)
+
+        %% 1. Patrón Command
         class Comando {
             <<interface>>
-            +ejecutar()
-            +deshacer()
+            +ejecutar() void
+            +deshacer() void
         }
         class ComandoAgregarProducto {
             -pedido: Pedido
             -producto: Producto
-            +ejecutar()
-            +deshacer()
+            -ejecutado: boolean
+            +ejecutar() void
+            +deshacer() void
         }
 
-        %% 2. Patrón Strategy (Descuentos/Promociones)
+        %% 2. Patrón Strategy
         class DescuentoStrategy {
             <<interface>>
             +aplicarDescuento(double subtotal) double
         }
         class DescuentoHoraFelizSushi {
+            -porcentaje: double
+            +getPorcentaje() double
             +aplicarDescuento(double subtotal) double
         }
         class SinDescuento {
             +aplicarDescuento(double subtotal) double
         }
 
-        %% 3. Patrón State (Máquina de estados del pedido)
+        %% 3. Patrón State
         class EstadoPedido {
             <<interface>>
-            +avanzar(Pedido p)
-            +cancelar(Pedido p)
+            +avanzar(Pedido p) void
+            +cancelar(Pedido p) void
+            +getNombre() String
         }
         class EstadoRecibido {
-            +avanzar(Pedido p)
-            +cancelar(Pedido p)
+            +avanzar(Pedido p) void
+            +cancelar(Pedido p) void
+            +getNombre() String
         }
         class EstadoPreparacion {
-            +avanzar(Pedido p)
-            +cancelar(Pedido p)
+            +avanzar(Pedido p) void
+            +cancelar(Pedido p) void
+            +getNombre() String
         }
         class EstadoDespachado {
-            +avanzar(Pedido p)
-            +cancelar(Pedido p)
+            +avanzar(Pedido p) void
+            +cancelar(Pedido p) void
+            +getNombre() String
+        }
+        class EstadoCancelado {
+            +avanzar(Pedido p) void
+            +cancelar(Pedido p) void
+            +getNombre() String
         }
 
-        %% Núcleo y 4. Patrón Observer
+        %% 4. Patrón Observer y Núcleo Central
         class Pedido {
-            -id: String
-            -estadoActual: EstadoPedido
-            -estrategiaDescuento: DescuentoStrategy
-            -observadores: List~PedidoObserver~
+            -id: int
+            -estado: EstadoPedido
+            -descuento: DescuentoStrategy
             -productos: List~Producto~
             -combos: List~Combo~
-            +suscribir(PedidoObserver o)
-            +cancelar(PedidoObserver o)
-            +notificar()
-            +cambiarEstado(EstadoPedido nuevoEstado)
-            +avanzar()
-            +cancelar()
-            +agregarProducto(Producto p)
-            +removerProducto(Producto p)
+            -observers: List~PedidoObserver~
+            +avanzar() void
+            +cancelar() void
+            ~setEstado(EstadoPedido nuevoEstado) void
+            +permiteModificaciones() boolean
+            +suscribir(PedidoObserver o) void
+            +desuscribir(PedidoObserver o) void
+            +notificarObservers() void
+            +agregarProducto(Producto p) void
+            +removerProducto(Producto p) boolean
+            +setDescuento(DescuentoStrategy d) void
+            +calcularSubtotal() double
             +calcularTotal() double
-        }
-        
-        class PedidoObserver {
-            <<interface>>
-            +actualizar(Pedido p)
-        }
-        class PantallaBarraSushi {
-            +actualizar(Pedido p)
-        }
-        class PantallaDespachador {
-            +actualizar(Pedido p)
-        }
-        class SistemaCaja {
-            +actualizar(Pedido p)
+            +calcularAhorro() double
         }
 
-        %% 5. Patrón Decorator (Productos personalizables)
+        class PedidoObserver {
+            <<interface>>
+            +actualizar(Pedido p) void
+        }
+        class PantallaBarraSushi {
+            +actualizar(Pedido p) void
+        }
+        class PantallaDespachador {
+            +actualizar(Pedido p) void
+        }
+        class SistemaCaja {
+            +actualizar(Pedido p) void
+        }
+
+        %% 5. Patrón Decorator
         class Producto {
             <<interface>>
             +getDescripcion() String
@@ -138,95 +173,114 @@ classDiagram
         class RolloMakiBase {
             -nombre: String
             -precioBase: double
+            +getNombre() String
+            +getPrecioBase() double
             +getDescripcion() String
             +getPrecio() double
         }
         class AdicionDecorator {
             <<abstract>>
-            #productoWrappeado: Producto
+            -productoEnvuelto: Producto
+            #getProductoEnvuelto() Producto
             +getDescripcion() String
             +getPrecio() double
         }
         class ExtraSalsaAnguila {
+            +getCostoAdicion()$ double
             +getDescripcion() String
             +getPrecio() double
         }
         class ToppingTempura {
+            +getCostoAdicion()$ double
             +getDescripcion() String
             +getPrecio() double
         }
 
-        %% 6. Patrón Builder (Armado de Combos)
+        %% 6. Patrón Builder
         class Combo {
+            -nombre: String
             -platoPrincipal: Producto
             -bebida: Producto
             -acompanamiento: Producto
-            +getPrecioTotal() double
+            ~setPlatoPrincipal(Producto p) void
+            ~setBebida(Producto b) void
+            ~setAcompanamiento(Producto a) void
+            +estaCompleto() boolean
             +getDescripcion() String
+            +getPrecio() double
         }
         class ComboBuilder {
             <<interface>>
-            +buildPlato()
-            +buildBebida()
-            +buildAcompanamiento()
+            +buildPlato() void
+            +buildBebida() void
+            +buildAcompanamiento() void
             +getCombo() Combo
         }
         class BentoBoxBuilder {
             -combo: Combo
-            +buildPlato()
-            +buildBebida()
-            +buildAcompanamiento()
+            +buildPlato() void
+            +buildBebida() void
+            +buildAcompanamiento() void
             +getCombo() Combo
         }
         class DirectorArmado {
             -builder: ComboBuilder
-            +construirCombo() Combo
+            +setBuilder(ComboBuilder b) void
+            +armarCombo() Combo
         }
     }
 
     %% ==========================================
     %% RELACIONES ARQUITECTURALES
     %% ==========================================
-    
-    %% Relaciones MVC
-    PedidoController --> IVista : "actualiza"
-    PedidoController --> Pedido : "orquesta"
+
+    %% MVC
+    PedidoController --> IVista : actualiza
+    PedidoController --> Pedido : orquesta
+    PedidoController ..|> PedidoObserver : implementa
     ConsolaView ..|> IVista
     GuiView ..|> IVista
+    ConsolaView ..> FormatoPedido : usa
+    GuiView ..> FormatoPedido : usa
 
-    %% Relaciones Command
-    PedidoController *-- HistorialComandos : "usa"
-    HistorialComandos o-- Comando : "guarda pila"
+    %% Command
+    PedidoController *-- HistorialComandos : usa
+    PedidoController ..> ComandoAgregarProducto : crea
+    HistorialComandos o-- Comando : apila
     ComandoAgregarProducto ..|> Comando
-    ComandoAgregarProducto --> Pedido : "receptor"
-    
-    %% Relaciones State
-    Pedido o-- EstadoPedido : "estado actual"
+    ComandoAgregarProducto --> Pedido : receptor
+    ComandoAgregarProducto --> Producto : agrega/remueve
+
+    %% State
+    Pedido o-- EstadoPedido : estado actual
     EstadoRecibido ..|> EstadoPedido
     EstadoPreparacion ..|> EstadoPedido
     EstadoDespachado ..|> EstadoPedido
+    EstadoCancelado ..|> EstadoPedido
 
-    %% Relaciones Observer
-    Pedido *-- PedidoObserver : "notifica a"
+    %% Observer
+    Pedido o-- PedidoObserver : notifica a
     PantallaBarraSushi ..|> PedidoObserver
     PantallaDespachador ..|> PedidoObserver
     SistemaCaja ..|> PedidoObserver
 
-    %% Relaciones Decorator
+    %% Decorator
     RolloMakiBase ..|> Producto
     AdicionDecorator ..|> Producto
-    AdicionDecorator o-- Producto : "envuelve"
+    AdicionDecorator o-- Producto : envuelve
     ExtraSalsaAnguila --|> AdicionDecorator
     ToppingTempura --|> AdicionDecorator
-    Pedido o-- Producto : "contiene"
+    Pedido o-- Producto : contiene
 
-    %% Relaciones Builder
-    ComboBuilder ..> Combo : "crea"
+    %% Builder
+    Combo ..|> Producto
+    ComboBuilder ..> Combo : crea
     BentoBoxBuilder ..|> ComboBuilder
-    DirectorArmado o-- ComboBuilder : "usa"
-    Pedido o-- Combo : "contiene"
+    DirectorArmado o-- ComboBuilder : usa
+    Pedido o-- Combo : contiene
+    PedidoController ..> DirectorArmado : invoca
 
-    %% Relaciones Strategy
-    Pedido o-- DescuentoStrategy : "usa"
+    %% Strategy
+    Pedido o-- DescuentoStrategy : usa
     DescuentoHoraFelizSushi ..|> DescuentoStrategy
     SinDescuento ..|> DescuentoStrategy
