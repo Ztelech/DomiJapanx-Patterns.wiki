@@ -1,138 +1,138 @@
 ```mermaid
-usecaseDiagram
-    actor Administrador
-    actor UsuarioOperativo as Usuario Operativo
-    actor Sistema
+flowchart LR
+    Administrador([Administrador])
+    UsuarioOperativo([Usuario Operativo])
+    Sistema([Sistema])
 
-    package "Inicio de sesión" {
-        usecase "Restablecer credenciales" as UC1
-        usecase "Iniciar Sesión por tipo de usuario" as UC2
-        usecase "Registrar acceso" as UC3
-        usecase "Bloquear usuario inactivo" as UC4
-        usecase "Gestionar registro de personal" as UC5
-        usecase "Asignar/Modificar roles y permisos" as UC6
-    }
+    subgraph "Inicio de sesión"
+        UC1(Restablecer credenciales)
+        UC2(Iniciar Sesión por tipo de usuario)
+        UC3(Registrar acceso)
+        UC4(Bloquear usuario inactivo)
+        UC5(Gestionar registro de personal)
+        UC6(Asignar/Modificar roles y permisos)
+    end
 
-    Administrador -- UC2
-    Administrador -- UC5
-    UsuarioOperativo -- UC2
-    Sistema -- UC3
+    Administrador --- UC2
+    Administrador --- UC5
+    UsuarioOperativo --- UC2
+    Sistema --- UC3
 
-    UC1 ..> UC2 : <<Extends>>
-    UC2 ..> UC3 : <<Include>>
-    UC4 ..> UC5 : <<Extends>> (por inactividad)
-    UC5 ..> UC6 : <<Include>>
+    UC1 -. "<<Extends>>" .-> UC2
+    UC2 -. "<<Include>>" .-> UC3
+    UC4 -. "<<Extends>> (por inactividad)" .-> UC5
+    UC5 -. "<<Include>>" .-> UC6
 ```
 
 ```mermaid
-usecaseDiagram
-    actor Administrador
-    actor Sistema
+flowchart LR
+    Administrador([Administrador])
+    Sistema([Sistema])
 
-    package "Catalogo" {
-        usecase "Modificar/Eliminar productos" as UC1
-        usecase "Crear/Configurar menu base" as UC2
-        usecase "Validar integridad del Catalogo" as UC3
-        usecase "Gestionar adiciones opcionales" as UC4
-        usecase "Actualizar precios y descripciones dinamicamente" as UC5
-    }
+    subgraph "Catalogo"
+        UC1(Modificar/Eliminar productos)
+        UC2(Crear/Configurar menu base)
+        UC3(Validar integridad del Catalogo)
+        UC4(Gestionar adiciones opcionales)
+        UC5(Actualizar precios y descripciones dinamicamente)
+    end
 
-    Administrador -- UC2
-    Administrador -- UC4
-    Sistema -- UC3
-    Sistema -- UC5
+    Administrador --- UC2
+    Administrador --- UC4
+    Sistema --- UC3
+    Sistema --- UC5
 
-    UC1 ..> UC2 : <<Extends>> (Si el producto ya existe)
-    UC2 ..> UC3 : <<Include>>
-    UC4 ..> UC2 : <<Extends>> (Personalizacion de producto)
-    UC4 ..> UC5 : <<Include>>
+    UC1 -. "<<Extends>> (Si el producto ya existe)" .-> UC2
+    UC2 -. "<<Include>>" .-> UC3
+    UC4 -. "<<Extends>> (Personalizacion de producto)" .-> UC2
+    UC4 -. "<<Include>>" .-> UC5
 ```
 
 ```mermaid
-usecaseDiagram
-    actor Cajero
-    actor Despachador
-    actor Sistema
+flowchart LR
+    Cajero([Cajero])
+    Despachador([Despachador])
+    Sistema([Sistema])
 
-    package "Gestión de Pedidos" {
-        usecase "Armar combo paso a paso" as UC1
-        usecase "Validar Reglas del armado de combos" as UC2
-        usecase "Cancelar pedido" as UC3
-        usecase "Crear nuevo pedido" as UC4
-        usecase "Calcular costo total automatico" as UC5
-        usecase "Modificar pedido en curso" as UC6
-        usecase "Aplicar descuento promocional" as UC7
-    }
+    subgraph "Gestión de Pedidos"
+        UC1(Armar combo paso a paso)
+        UC2(Validar Reglas del armado de combos)
+        UC3(Cancelar pedido)
+        UC4(Crear nuevo pedido)
+        UC5(Calcular costo total automatico)
+        UC6(Modificar pedido en curso)
+        UC7(Aplicar descuento promocional)
+    end
 
-    Cajero -- UC4
-    Despachador -- UC4
-    Sistema -- UC2
-    Sistema -- UC5
-    Sistema -- UC7
+    Cajero --- UC4
+    Despachador --- UC4
+    Sistema --- UC2
+    Sistema --- UC5
+    Sistema --- UC7
 
-    UC1 ..> UC2 : <<Include>>
-    UC1 ..> UC4 : <<Extends>> (Si selecciona opcion combo)
-    UC3 ..> UC4 : <<Extends>> (Si el cliente desiste)
-    UC4 ..> UC5 : <<Include>>
-    UC6 ..> UC4 : <<Extends>> (Si el cliente cambia de opinion)
-    UC7 ..> UC4 : <<Extends>> (Si coincide horario/dia)
+    UC1 -. "<<Include>>" .-> UC2
+    UC1 -. "<<Extends>> (Si selecciona opcion combo)" .-> UC4
+    UC3 -. "<<Extends>> (Si el cliente desiste)" .-> UC4
+    UC4 -. "<<Include>>" .-> UC5
+    UC6 -. "<<Extends>> (Si el cliente cambia de opinion)" .-> UC4
+    UC7 -. "<<Extends>> (Si coincide horario/dia)" .-> UC4
 ```
 
 ```mermaid
-usecaseDiagram
-    actor Cocina
-    actor Cajero
-    actor Despachador
-    actor Sistema
+flowchart LR
+    Cocina([Cocina])
+    Cajero([Cajero])
+    Despachador([Despachador])
+    Sistema([Sistema])
 
-    package "Flujo y Notificación" {
-        usecase "Revertir estado de pedido" as UC1
-        usecase "Actualizar estado del pedido" as UC2
-        usecase "Disparar aviso automatico" as UC3
-        usecase "Registrar cambio en bitacora de actividad" as UC4
-        usecase "Filtrar vista Visual por rol" as UC5
-        usecase "Visualizar tablero de pedidos" as UC6
-    }
+    subgraph "Flujo y Notificación"
+        UC1(Revertir estado de pedido)
+        UC2(Actualizar estado del pedido)
+        UC3(Disparar aviso automatico)
+        UC4(Registrar cambio en bitacora de actividad)
+        UC5(Filtrar vista Visual por rol)
+        UC6(Visualizar tablero de pedidos)
+    end
 
-    Cocina -- UC2
-    Cocina -- UC6
-    Cajero -- UC2
-    Cajero -- UC6
-    Despachador -- UC2
-    Despachador -- UC6
-    Sistema -- UC3
-    Sistema -- UC4
+    Cocina --- UC2
+    Cocina --- UC6
+    Cajero --- UC2
+    Cajero --- UC6
+    Despachador --- UC2
+    Despachador --- UC6
+    Sistema --- UC3
+    Sistema --- UC4
 
-    UC1 ..> UC2 : <<Extends>> (En caso de error humano)
-    UC2 ..> UC3 : <<Include>>
-    UC2 ..> UC4 : <<Include>>
-    UC5 ..> UC6 : <<Extends>> (Adapta UI segun area)
+    UC1 -. "<<Extends>> (En caso de error humano)" .-> UC2
+    UC2 -. "<<Include>>" .-> UC3
+    UC2 -. "<<Include>>" .-> UC4
+    UC5 -. "<<Extends>> (Adapta UI segun area)" .-> UC6
 ```
 
 ```mermaid
-usecaseDiagram
-    actor Administrador
-    actor Cajero
-    actor Sistema
+flowchart LR
+    Administrador([Administrador])
+    Cajero([Cajero])
+    Sistema([Sistema])
 
-    package "Caja y Reportes" {
-        usecase "Consultar historial de Cierres" as UC1
-        usecase "Exportar reporte historico" as UC2
-        usecase "Visualizar promociones temporales" as UC3
-        usecase "Ejecutar cierre de caja oficial" as UC4
-        usecase "Procesar y consolidar transacciones del dia" as UC5
-        usecase "Generar reporte detallado de ventas" as UC6
-    }
+    subgraph "Caja y Reportes"
+        UC1(Consultar historial de Cierres)
+        UC2(Exportar reporte historico)
+        UC3(Visualizar promociones temporales)
+        UC4(Ejecutar cierre de caja oficial)
+        UC5(Procesar y consolidar transacciones del dia)
+        UC6(Generar reporte detallado de ventas)
+    end
 
-    Administrador -- UC1
-    Cajero -- UC3
-    Cajero -- UC4
-    Sistema -- UC5
-    Sistema -- UC6
+    Administrador --- UC1
+    Cajero --- UC3
+    Cajero --- UC4
+    Sistema --- UC5
+    Sistema --- UC6
 
-    UC2 ..> UC1 : <<Extends>> (Para contabilidad externa)
-    UC4 ..> UC5 : <<Include>>
-    UC4 ..> UC6 : <<Include>>
+    UC2 -. "<<Extends>> (Para contabilidad externa)" .-> UC1
+    UC4 -. "<<Include>>" .-> UC5
+    UC4 -. "<<Include>>" .-> UC6
 ```
 
 Código desarrollado a partir de Gemini tomando de base los diagramas hechos a mano
