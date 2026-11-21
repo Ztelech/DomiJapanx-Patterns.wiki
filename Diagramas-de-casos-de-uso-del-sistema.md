@@ -23,6 +23,7 @@ usecaseDiagram
     UC4 ..> UC5 : <<Extends>> (por inactividad)
     UC5 ..> UC6 : <<Include>>
 ```
+
 ```mermaid
 usecaseDiagram
     actor Administrador
@@ -46,6 +47,7 @@ usecaseDiagram
     UC4 ..> UC2 : <<Extends>> (Personalizacion de producto)
     UC4 ..> UC5 : <<Include>>
 ```
+
 ```mermaid
 usecaseDiagram
     actor Cajero
@@ -75,6 +77,7 @@ usecaseDiagram
     UC6 ..> UC4 : <<Extends>> (Si el cliente cambia de opinion)
     UC7 ..> UC4 : <<Extends>> (Si coincide horario/dia)
 ```
+
 ```mermaid
 usecaseDiagram
     actor Cocina
@@ -105,6 +108,7 @@ usecaseDiagram
     UC2 ..> UC4 : <<Include>>
     UC5 ..> UC6 : <<Extends>> (Adapta UI segun area)
 ```
+
 ```mermaid
 usecaseDiagram
     actor Administrador
@@ -130,4 +134,5 @@ usecaseDiagram
     UC4 ..> UC5 : <<Include>>
     UC4 ..> UC6 : <<Include>>
 ```
+
 Código desarrollado a partir de Gemini tomando de base los diagramas hechos a mano
