@@ -1,51 +1,49 @@
 ```mermaid
 classDiagram
     class Pedido {
-        -id: String
-        -estadoActual: EstadoPedido
-        -estrategiaDescuento: DescuentoStrategy
-        -observadores: List~PedidoObserver~
-        -productos: List~Producto~
-        -combos: List~Combo~
-        +suscribir(PedidoObserver o)
-        +cancelar(PedidoObserver o)
-        +notificar()
-        +cambiarEstado(EstadoPedido nuevoEstado)
-        +avanzar()
-        +agregarProducto(Producto p)
-        +calcularTotal() double
+        -id: int
+        -estado: EstadoPedido
+        -observers: List~PedidoObserver~
+        +suscribir(PedidoObserver o) void
+        +desuscribir(PedidoObserver o) void
+        +notificarObservers() void
+        ~setEstado(EstadoPedido nuevoEstado) void
+        +avanzar() void
+        +cancelar() void
     }
 
     class PedidoObserver {
         <<interface>>
-        +actualizar(Pedido p)
+        +actualizar(Pedido p) void
     }
 
     class PantallaBarraSushi {
-        +actualizar(Pedido p)
+        +actualizar(Pedido p) void
     }
 
     class PantallaDespachador {
-        +actualizar(Pedido p)
+        +actualizar(Pedido p) void
     }
 
     class SistemaCaja {
-        +actualizar(Pedido p)
+        +actualizar(Pedido p) void
     }
 
     class PedidoController {
         -modelo: Pedido
         -vista: IVista
         -historial: HistorialComandos
-        +ejecutarComando(Comando c)
-        +avanzarEstadoPedido()
+        +avanzarEstado() void
+        +cancelarPedido() void
+        +actualizar(Pedido p) void
     }
 
-    %% Relaciones exactas del patrón Observer
+    %% Relaciones exactas del código
     Pedido "1" o--> "0..*" PedidoObserver : notifica a
     PantallaBarraSushi ..|> PedidoObserver : «implementa»
     PantallaDespachador ..|> PedidoObserver : «implementa»
     SistemaCaja ..|> PedidoObserver : «implementa»
+    PedidoController ..|> PedidoObserver : «implementa»
     PedidoController "1" --> "1" Pedido : orquesta
 
     %% Etiquetas de roles teóricos del patrón
@@ -54,6 +52,6 @@ classDiagram
     note for PantallaBarraSushi "Rol: ConcreteObserver"
     note for PantallaDespachador "Rol: ConcreteObserver"
     note for SistemaCaja "Rol: ConcreteObserver"
-    note for PedidoController "Rol: Client"
+    note for PedidoController "Rol: ConcreteObserver / Client"
 ```
 Se usó Gemini para traducir el diagrama de clases del patrón Observer que se había hecho anteriormente en Visual Paradigm a código Mermaid y así poder visualizarlo directamente en la Wiki de GitHub.
