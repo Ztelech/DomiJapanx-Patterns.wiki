@@ -2,10 +2,6 @@
 
 El propio contexto de la cocina oculta de DomiJapanX y sus posibilidades deja incógnitas y distintos problemas técnicos a resolver para que la pagina se vea en su mejor estado funcional posible y acomodándose en lo requerido para este.
 
-En la propia dinámica del tipo de negocio, cuando un pedido alterna entre distintos estados tales como un "Recibido" a  "Preparación " para finalizar con un "Despachado" o incluso la cancelación de este mismo es información crucial que la tenga todo el ambiente del restaurante para evitar fricciones en la logística interna de modo tal que debe de aparecer en pantalla estos cambios a diversas pantallas para que el ciclo de recepción, preparación y despacho, esto puede generar un problema en el código al momento de desarrollar estas "notificación" entre actores, haciendo que el núcleo del negocio quedaría fuertemente acoplado a las interfaces visuales.
-
-Por otro lado, la propia dinámica del restaurante también se enfrenta al reto de manejar los cobros y promociones. Si empezamos a meter descuentos por hora feliz, convenios o días festivos directamente en el código del pedido con un montón de condicionales (if/else), la cosa se vuelve un dolor de cabeza para mantener y el código del total se vuelve muy frágil ante cambios de tarifas.
-
 ## Builder: 
 En nuestra cocina oculta de sushi al momento de armar un combo se pueden seleccionar varias cosas como el plato principal, la bebida y el acompañamiento, al momento de instanciar el objeto al mismo tiempo pueden llegar a confundirse el orden de los elementos o crear nuevos combos incompletos antes de enviarlas a la cocina.
 
@@ -15,8 +11,14 @@ Al tomar órdenes en tiempo real en la caja o en la interfaz gráfica, es muy co
 ## Decorator: 
 Se utiliza cuando el cliente quiere personalizar sus sushis adicionándoles salsas o toppings al momento de pedir, ya que crear una nueva clase para cada posible combinación haría que el sistema creciera de forma exponencial y descontrolada, volviendo difícil de mantener el programa.
 
+## Observer: 
+En la propia dinámica del tipo de negocio, cuando un pedido alterna entre distintos estados tales como un "Recibido" a  "Preparación " para finalizar con un "Despachado" o incluso la cancelación de este mismo es información crucial que la tenga todo el ambiente del restaurante para evitar fricciones en la logística interna de modo tal que debe de aparecer en pantalla estos cambios a diversas pantallas para que el ciclo de recepción, preparación y despacho, esto puede generar un problema en el código al momento de desarrollar estas "notificación" entre actores, haciendo que el núcleo del negocio quedaría fuertemente acoplado a las interfaces visuales.
+
 ## State:
 En la operación diaria de DomiJapanX, un pedido atraviesa distintas etapas estrictas (RECIBIDO, EN PREPARACIÓN, DESPACHADO o CANCELADO). Cada etapa tiene reglas propias sobre qué está permitido hacer: por ejemplo, no se puede cancelar ni modificar un pedido que ya salió con el repartidor, ni avanzar un pedido cancelado. Si manejáramos esto con una variable de texto o un enum lleno de condicionales (if/else o switch) dentro de la clase Pedido, cada nueva regla o estado obligaría a modificar la lógica central y volvería el flujo propenso a errores.
+
+## Strategy:
+Por otro lado, la propia dinámica del restaurante también se enfrenta al reto de manejar los cobros y promociones. Si empezamos a meter descuentos por hora feliz, convenios o días festivos directamente en el código del pedido con un montón de condicionales (if/else), la cosa se vuelve un dolor de cabeza para mantener y el código del total se vuelve muy frágil ante cambios de tarifas.
 
 # Descripción de patrones
 ## Builder
@@ -105,10 +107,22 @@ Cumple con Open/Closed  al permitir agregar nuevas adiciones sin tocar los plato
 
 
 # Ventajas y limitaciones del programa prototipo y propuestas a futuro
-## Ventajas:
+## Ventajas y desventajas:
 
 el uso de los 6 patrones en conjunto permite tener una gran variedad de ventajas gracias a las facilitaciones técnicas de los mismo tales como:
 Desacopla completamente el modelo de la vista. Permite añadir nuevas pantallas (como un monitor para los repartidores motorizados) sin tener que tocar ni una línea de código de la clase Pedido. De igual forma, el Strategy quita todos esos if/else gigantes a la hora de cobrar y hace que meter nuevas promociones estacionales sea súper seguro y rápido.
+
+## Ventaja Observer: 
+La principal ventaja es que desacopla completamente el modelo de la vista. Esto nos permite añadir nuevas pantallas, como podria ser un monitor para los repartidores motorizados, sin tener que tocar ni una linea de codigo de la clase Pedido. Ademas, notifica a las pantallas en tiempo real solo cuando realmente ocurre una modificacion, evitando el consumo innecesario de recursos y procesamiento que tendria un sistema que este consultando los cambios a cada rato.
+
+## Desventaja Observer:
+Si las actualizaciones de estado llegan a ser demasiado frecuentes o hay una cantidad excesiva de observadores suscritos a un mismo pedido, se podria generar un impacto en el rendimiento al tener que ejecutar todas las actualizaciones en cascada. Tambien, al estar las notificaciones tan desacopladas, a veces resulta un poco mas dificil rastrear el flujo exacto de ejecucion a la hora de depurar errores, ya que el pedido lanza el aviso a ciegas sin saber que clases lo estan recibiendo.
+
+## Desventaja Strategy:
+Su mayor beneficio es que elimina por completo todos los bloques condicionales if/else gigantes a la hora de calcular el subtotal y cobrar. Esto hace que meter nuevas promociones estacionales sea un proceso super seguro y rapido, ya que cada formula matematica queda totalmente aislada en su propio archivo, evitando que un simple error de tipeo en un descuento nuevo termine rompiendo las facturas del resto del sistema.
+
+## Desventaja Strategy:
+El cliente, que en nuestro caso viene siendo el controlador, esta obligado a conocer las diferentes estrategias que existen para saber cual de todas asignarle al pedido en el momento adecuado, lo que le traslada una responsabilidad extra de eleccion. Por otro lado, esto inevitablemente incrementa la cantidad de clases en el proyecto por cada nueva promocion o tarifa que el restaurante quiera inventarse, lo que termina engrosando la estructura general del codigo.
 
 ## Ventaja Builder: 
 Permite armar paquetes (combos) complejos de forma ordenada, evita errores al combinar elementos y garantiza que el combo siempre salga completo.
