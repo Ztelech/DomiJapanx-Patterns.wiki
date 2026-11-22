@@ -6,7 +6,12 @@ En la propia dinámica del tipo de negocio, cuando un pedido alterna entre disti
 
 Por otro lado, la propia dinámica del restaurante también se enfrenta al reto de manejar los cobros y promociones. Si empezamos a meter descuentos por hora feliz, convenios o días festivos directamente en el código del pedido con un montón de condicionales (if/else), la cosa se vuelve un dolor de cabeza para mantener y el código del total se vuelve muy frágil ante cambios de tarifas.
 
-Builder: En nuestra cocina oculta de sushi al momento de armar un combo se pueden seleccionar varias cosas como el plato principal, la bebida y el acompañamiento, al momento de instanciar el objeto al mismo tiempo pueden llegar a confundirse el orden de los elementos o crear nuevos combos incompletos antes de enviarlas a la cocina.
+## Builder: 
+En nuestra cocina oculta de sushi al momento de armar un combo se pueden seleccionar varias cosas como el plato principal, la bebida y el acompañamiento, al momento de instanciar el objeto al mismo tiempo pueden llegar a confundirse el orden de los elementos o crear nuevos combos incompletos antes de enviarlas a la cocina.
+
+## Decorator: 
+Se utiliza cuando el cliente quiere personalizar sus sushis adicionándoles salsas o toppings al momento de pedir, ya que crear una nueva clase para cada posible combinación haría que el sistema creciera de forma exponencial y descontrolada, volviendo difícil de mantener el programa.
+
 
 # Descripción de patrones
 ## Observer
@@ -19,6 +24,9 @@ El patrón Strategy viene siendo como tener un menú de opciones intercambiables
 ## Builder
 Es un patrón creacional que permite crear un objeto complejo paso a paso, separando por una parte la forma en que hace el armado y por otra el producto final, sirve cuando para un combo son elementos obligatorias y varios opcionales, así el producto final que es el combo se arma de manera ordenada hasta entregarlo completo.
 
+## Decorator
+Es un patrón estructural que permite agregar diferentes adiciones o características extra a los platos en forma de capas, envolviendo una sobre otra sin cambiar el producto original, así no hace falta crear una clase específica para cada combinación que pida el cliente, sino que puede sumar tantos extras como quiera al momento de pedir y se irán apilando uno sobre otro.
+
 
 # Correspondencias entre clases del programa y patrones
 En el caso de las correspondencias en el proyecto de parte del patrón Observer:
@@ -30,6 +38,9 @@ tenemos al contexto que vuelve a ser el Pedido, ya que este guarda la estrategia
 Correspondencias entre las clases del programa y entre los roles del patrón Builder: 
 Primero tenemos el Product que va a ser nuestro Combo que es el producto final ya armado y listo para entregar, Builder que es nuestro ComboBuilder que va a definir los pasos principales para armar cualquier combo, ConcreteBuilder como BentoBoxBuilder va a ejecutar el paso a paso del combo para después entragarlo terminado,  el Director como DirectorArmado es el que conoce todos los combos y sabe como va el orden para prepararlos y por último el Client que es el PedidoController es el que solicita que se  cree el combo cuando el cliente lo pide.
 
+Correspondencias entre las clases del programa y entre los roles del patrón Decorator:
+Para el rol Component tenemos Producto dentro del programa que funciona como representación de un plato base normal así como uno con sus adiciones, ConcreteComponent como RolloMakiBase que es el plato base sobre el que se adicionarán los extras, Decorator como AdicionDecorator es la base que permite envolver un producto para añadirle nuevas características, ConcreteDecorator como ExtraSalsaAnguila y ToppingTempura son las adiciones que suman su descripción y precio al plato final y Client como PedidoController es el que aplica las adiciones sobre el plato base cuando el cliente lo pide.
+
 
 # ¿Pudo haberse usado otros?
 Para el caso de las notificaciones, se consideró utilizar un enfoque de Polling (sondeo periódico), donde cada pantalla tuviera un temporizador consultando el estado del pedido cada ciertos segundos para ver si había cambiado. Se descartó porque consume recursos innecesarios procesando consultas repetitivas sin cambios y genera un ligero retraso (lag) en la actualización de la información, mientras que Observer notifica en tiempo real, solo cuando realmente ocurre una modificación.
@@ -37,6 +48,8 @@ Para el caso de las notificaciones, se consideró utilizar un enfoque de Polling
 Para el caso de los descuentos, se consideró usar herencia pura, tipo crear clases hijas como PedidoConDescuento o PedidoHoraFeliz. Se descartó de inmediato porque si el día de mañana se combinan promociones, tendríamos una cantidad ridícula de subclases, y además la herencia es muy rígida y no deja cambiar el tipo de descuento al vuelo si el cliente de repente presenta un cupón en la caja.
 
 Para el armado de los combos, se consideró usar el patrón Abstract Factory para fabricar familias de productos (plato, bebida y acompañamiento). Se descartó porque entrega los elementos sueltos en un solo paso, mientras que el sistema necesitaba ensamblar un único Combo paso a paso antes de enviarlo a cocina.
+
+Para personalizar los platos con adiciones, se consideró usar el patrón Composite para agrupar un sushi y sus extras bajo una misma estructura. Se descartó porque Composite está pensado para organizar jerarquías en árbol (como categorías de un menú), mientras que el sistema necesitaba envolver un plato individual capa por capa.
 
 # Aplicación de Principios SOLID
 ## S-Responsabilidad única:
@@ -60,7 +73,11 @@ Las interfaces que usamos son muy específicas y no obligan a ninguna clase a im
 El núcleo de nuestro negocio (la clase Pedido) no depende de cosas concretas, sino de abstracciones. Pedido no sabe qué es una "PantallaCaja" ni un "DescuentoHoraFeliz", él solo interactúa con las interfaces PedidoObserver y DescuentoStrategy, haciendo que el sistema sea muy flexible a cambios.
 
 ## Aplicación SOLID en Builder
-Cumple en primer lugar con la S de Single Responsability al separar la lógica de armado  de los datos propios del combo, cumple también con O de open/closed ya que permite crear nuevos tipos de combos sin cambiar los que ya estaban.
+Cumple en primer lugar con Single Responsability al separar la lógica de armado  de los datos propios del combo, cumple también con Open/Closed ya que permite crear nuevos tipos de combos sin cambiar los que ya estaban.
+
+## Aplicación SOLID en Decorator
+Cumple con Open/Closed  al permitir agregar nuevas adiciones sin tocar los platos base, con Single Responsability porque cada adición solo calcula su propio costo y nombre, y con Liskov Substitution porque un plato con extras puede usarse en cualquier parte del sistema igual que un plato normal.
+
 
 # Ventajas y limitaciones del programa prototipo y propuestas a futuro
 ## Ventajas:
@@ -73,6 +90,12 @@ Permite armar paquetes (combos) complejos de forma ordenada, evita errores al co
 
 ## Desventaja Builder: 
 Requiere crear varias clases e interfaces adicionales, lo que hace que la estructura inicial sea un poco más extensa. 
+
+## Ventaja Decorator: 
+Evita tener muchas clases por cada combinación del menú, permite combinar o repetir adiciones fácilmente y mantiene un trato uniforme para cualquier plato.
+
+## Desventaja Decorator: 
+Cuando se agregan muchas adiciones juntas, se generan varias capas envueltas una dentro de otra, lo que puede hacer un poco más complejo rastrear errores.
 
 ## Limitaciones y propuestas a futuro:
 Meter tanto patrón de diseño junto hace que el código tenga muchísimas más clases (interfaces, comandos, estados, estrategias) de las que tendría un código novato, lo que puede alargar un poco la curva de aprendizaje si entra un desarrollador nuevo al proyecto. A futuro, se propone implementar la persistencia en una base de datos real para guardar los historiales y agregar un módulo de login para conectar directamente los roles con las pantallas de Observer.
