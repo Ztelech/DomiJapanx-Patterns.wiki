@@ -1,16 +1,14 @@
 ```mermaid
 classDiagram
     class Pedido {
-        -id: String
-        -estadoActual: EstadoPedido
-        -estrategiaDescuento: DescuentoStrategy
-        -observadores: List~PedidoObserver~
+        -id: int
+        -descuento: DescuentoStrategy
         -productos: List~Producto~
         -combos: List~Combo~
-        +setEstrategiaDescuento(DescuentoStrategy e)
+        +setDescuento(DescuentoStrategy d) void
+        +calcularSubtotal() double
         +calcularTotal() double
-        +agregarProducto(Producto p)
-        +notificar()
+        +calcularAhorro() double
     }
 
     class DescuentoStrategy {
@@ -19,6 +17,8 @@ classDiagram
     }
 
     class DescuentoHoraFelizSushi {
+        -porcentaje: double
+        +getPorcentaje() double
         +aplicarDescuento(double subtotal) double
     }
 
@@ -30,10 +30,10 @@ classDiagram
         -modelo: Pedido
         -vista: IVista
         -historial: HistorialComandos
-        +ejecutarComando(Comando c)
+        +aplicarDescuento(DescuentoStrategy d) void
     }
 
-    %% Relaciones exactas del patrón Strategy
+    %% Relaciones exactas del código
     Pedido "1" o--> "1" DescuentoStrategy : usa
     DescuentoHoraFelizSushi ..|> DescuentoStrategy : «implementa»
     SinDescuento ..|> DescuentoStrategy : «implementa»
