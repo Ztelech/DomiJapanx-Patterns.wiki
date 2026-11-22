@@ -9,24 +9,33 @@ Por otro lado, la propia dinámica del restaurante también se enfrenta al reto 
 ## Builder: 
 En nuestra cocina oculta de sushi al momento de armar un combo se pueden seleccionar varias cosas como el plato principal, la bebida y el acompañamiento, al momento de instanciar el objeto al mismo tiempo pueden llegar a confundirse el orden de los elementos o crear nuevos combos incompletos antes de enviarlas a la cocina.
 
+## Command:
+Al tomar órdenes en tiempo real en la caja o en la interfaz gráfica, es muy común cometer errores humanos (como agregar un rollo o combo equivocado al pedido). Si la vista o el controlador modificaran directamente la lista de productos del pedido, no existiría una forma limpia de registrar qué acción se hizo ni cómo revertirla. Se necesitaba encapsular cada operación como un objeto independiente para poder mantener un historial y ofrecer la función de "Deshacer" sin ensuciar la lógica del pedido.
+
 ## Decorator: 
 Se utiliza cuando el cliente quiere personalizar sus sushis adicionándoles salsas o toppings al momento de pedir, ya que crear una nueva clase para cada posible combinación haría que el sistema creciera de forma exponencial y descontrolada, volviendo difícil de mantener el programa.
 
+## State:
+En la operación diaria de DomiJapanX, un pedido atraviesa distintas etapas estrictas (RECIBIDO, EN PREPARACIÓN, DESPACHADO o CANCELADO). Cada etapa tiene reglas propias sobre qué está permitido hacer: por ejemplo, no se puede cancelar ni modificar un pedido que ya salió con el repartidor, ni avanzar un pedido cancelado. Si manejáramos esto con una variable de texto o un enum lleno de condicionales (if/else o switch) dentro de la clase Pedido, cada nueva regla o estado obligaría a modificar la lógica central y volvería el flujo propenso a errores.
 
 # Descripción de patrones
-## Observer
-
-El patrón Observer funciona prácticamente como el típico modelo de suscripciones, hace que un objeto principal al cual denominaremos como sujeto, mantenga una lista de objetos que dependen de este, estos objetos son los observadores, y estos reciben la información del cambio a la vez a partir de una interfaz (esta es el observer ), y esta misma interfaz evita que el sujeto sepa a quienes fueron entregados, ya que para el es irrelevante.
-
-## Strategy
-El patrón Strategy viene siendo como tener un menú de opciones intercambiables. Básicamente nos permite definir distintas formas de calcular algo (en este caso las fórmulas de descuento de DomiJapanX), meter cada una en su propia clase y poder cambiarlas al vuelo según lo que necesite el pedido en ese momento, todo esto sin que el pedido tenga que saber cómo se hace la matemática por dentro.
-
 ## Builder
 Es un patrón creacional que permite crear un objeto complejo paso a paso, separando por una parte la forma en que hace el armado y por otra el producto final, sirve cuando para un combo son elementos obligatorias y varios opcionales, así el producto final que es el combo se arma de manera ordenada hasta entregarlo completo.
+
+## Command:
+Es un patrón de comportamiento que convierte una solicitud o acción (como agregar un producto a un pedido) en un objeto independiente que contiene toda la información necesaria para ejecutarse. Al tratar las acciones como objetos, es posible guardarlas en una pila (historial), ejecutarlas en diferido y, lo más importante en nuestro caso, deshacerlas de manera segura.
 
 ## Decorator
 Es un patrón estructural que permite agregar diferentes adiciones o características extra a los platos en forma de capas, envolviendo una sobre otra sin cambiar el producto original, así no hace falta crear una clase específica para cada combinación que pida el cliente, sino que puede sumar tantos extras como quiera al momento de pedir y se irán apilando uno sobre otro.
 
+## Observer
+El patrón Observer funciona prácticamente como el típico modelo de suscripciones, hace que un objeto principal al cual denominaremos como sujeto, mantenga una lista de objetos que dependen de este, estos objetos son los observadores, y estos reciben la información del cambio a la vez a partir de una interfaz (esta es el observer ), y esta misma interfaz evita que el sujeto sepa a quienes fueron entregados, ya que para el es irrelevante.
+
+## State:
+Es un patrón de comportamiento que permite que un objeto cambie su forma de actuar cuando cambia su estado interno, haciendo parecer que el objeto cambió de clase. En lugar de concentrar todas las validaciones en un solo lugar, cada estado posible se convierte en una clase independiente que sabe exactamente cómo responder a las acciones y hacia qué estado transicionar.
+
+## Strategy
+El patrón Strategy viene siendo como tener un menú de opciones intercambiables. Básicamente nos permite definir distintas formas de calcular algo (en este caso las fórmulas de descuento de DomiJapanX), meter cada una en su propia clase y poder cambiarlas al vuelo según lo que necesite el pedido en ese momento, todo esto sin que el pedido tenga que saber cómo se hace la matemática por dentro.
 
 # Correspondencias entre clases del programa y patrones
 En el caso de las correspondencias en el proyecto de parte del patrón Observer:
@@ -41,6 +50,10 @@ Primero tenemos el Product que va a ser nuestro Combo que es el producto final y
 Correspondencias entre las clases del programa y entre los roles del patrón Decorator:
 Para el rol Component tenemos Producto dentro del programa que funciona como representación de un plato base normal así como uno con sus adiciones, ConcreteComponent como RolloMakiBase que es el plato base sobre el que se adicionarán los extras, Decorator como AdicionDecorator es la base que permite envolver un producto para añadirle nuevas características, ConcreteDecorator como ExtraSalsaAnguila y ToppingTempura son las adiciones que suman su descripción y precio al plato final y Client como PedidoController es el que aplica las adiciones sobre el plato base cuando el cliente lo pide.
 
+El rol de Context lo cumple la clase Pedido, que mantiene una referencia al estado actual y delega en él las acciones de avanzar o cancelar. La interfaz State es EstadoPedido, la cual define el contrato (avanzar(Pedido p), cancelar(Pedido p) y getNombre()). Los ConcreteState son EstadoRecibido, EstadoPreparacion, EstadoDespachado y EstadoCancelado, cada uno encargado de sus propias transiciones y restricciones. Finalmente, el Client es PedidoController, que invoca los cambios de estado desde la interfaz.
+
+Correspondencias del patrón Command:
+La interfaz Command es Comando, que define los métodos ejecutar() y deshacer(). El ConcreteCommand es ComandoAgregarProducto, que encapsula la referencia al pedido y al producto que se va a agregar o remover. El rol de Invoker lo cumple HistorialComandos, que administra la pila (Stack<Comando>) para guardar y revertir acciones. El Receiver es Pedido, sobre el cual recaen los cambios reales (agregarProducto y removerProducto), y el Client es PedidoController, que crea y dispara los comandos.
 
 # ¿Pudo haberse usado otros?
 Para el caso de las notificaciones, se consideró utilizar un enfoque de Polling (sondeo periódico), donde cada pantalla tuviera un temporizador consultando el estado del pedido cada ciertos segundos para ver si había cambiado. Se descartó porque consume recursos innecesarios procesando consultas repetitivas sin cambios y genera un ligero retraso (lag) en la actualización de la información, mientras que Observer notifica en tiempo real, solo cuando realmente ocurre una modificación.
@@ -51,10 +64,22 @@ Para el armado de los combos, se consideró usar el patrón Abstract Factory par
 
 Para personalizar los platos con adiciones, se consideró usar el patrón Composite para agrupar un sushi y sus extras bajo una misma estructura. Se descartó porque Composite está pensado para organizar jerarquías en árbol (como categorías de un menú), mientras que el sistema necesitaba envolver un plato individual capa por capa.
 
+Se consideró usar un enum de estados acompañado de bloques switch o if/else dentro de los métodos avanzar() y cancelar() de la clase Pedido. Se descartó porque concentra toda la lógica de negocio en una sola clase; si el restaurante decide agregar un estado nuevo (como EN REPARTO o LISTO PARA RECOGER), habría que abrir y modificar múltiples condicionales, violando el principio Abierto/Cerrado y aumentando el riesgo de introducir fallos.
+
+Se consideró usar el patrón Memento para guardar una "fotografía" completa del estado del Pedido cada vez que se agregaba un producto. Se descartó porque copiar listas completas de productos, combos y decoradores en cada clic consume más memoria de forma innecesaria, mientras que Command solo guarda la referencia puntual de la acción realizada (qué producto se agregó) y sabe exactamente cómo revertirla.
+
 # Aplicación de Principios SOLID
+
+## Aplicación SOLID en State:
+Cumple con Responsabilidad Única (SRP) porque cada estado (EstadoRecibido, EstadoPreparacion, etc.) encapsula únicamente las reglas y transiciones de su etapa. Cumple con Abierto/Cerrado (OCP) ya que se pueden agregar nuevos estados creando clases nuevas sin tocar las existentes ni la clase Pedido, y con Sustitución de Liskov (LSP) e Inversión de Dependencias (DIP) porque Pedido depende únicamente de la interfaz EstadoPedido.
+
+
 ## S-Responsabilidad única:
 
 Tanto en Observer como en Strategy se ve este principio muy claro en nuestro código. Cada pantalla (como PantallaBarraSushi) solo se encarga de mostrar su propia actualización, y cada descuento (como DescuentoHoraFelizSushi) solo hace su propia matemática. El pedido no se pone a hacer el trabajo visual ni matemático de los demás.
+
+## Aplicación SOLID en Command:
+Cumple con Responsabilidad Única (SRP) al separar la lógica de quién solicita la acción (PedidoController), quién la registra (HistorialComandos) y quién la ejecuta (Pedido). Cumple con Abierto/Cerrado (OCP) porque permite crear nuevos comandos (por ejemplo, ComandoAplicarDescuento o ComandoRemoverProducto) sin modificar HistorialComandos, y con Inversión de Dependencias (DIP) porque el historial depende únicamente de la abstracción Comando.
 
 ## O—Abierto/Cerrado:
 
@@ -97,5 +122,30 @@ Evita tener muchas clases por cada combinación del menú, permite combinar o re
 ## Desventaja Decorator: 
 Cuando se agregan muchas adiciones juntas, se generan varias capas envueltas una dentro de otra, lo que puede hacer un poco más complejo rastrear errores.
 
+## Ventaja State:
+Elimina condicionales complejos en la clase Pedido, hace explícitas las reglas de transición del negocio (evitando estados ilegales como cancelar un pedido ya despachado) y facilita probar cada estado de forma aislada.
+
+## Desventaja State:
+Aumenta la cantidad de clases pequeñas en el proyecto; si el flujo tuviera muy pocos estados que nunca cambian, podría resultar excesivo.
+
+## Ventaja Command:
+Desacopla la interfaz de usuario de las operaciones del modelo y habilita funcionalidades avanzadas como deshacer (Undo), historial de auditoría o colas de ejecución de manera limpia.
+
+## Desventaja Command:
+Por cada nueva operación reversible que se quiera soportar, es necesario crear una clase concreta adicional que implemente Comando.
+
 ## Limitaciones y propuestas a futuro:
 Meter tanto patrón de diseño junto hace que el código tenga muchísimas más clases (interfaces, comandos, estados, estrategias) de las que tendría un código novato, lo que puede alargar un poco la curva de aprendizaje si entra un desarrollador nuevo al proyecto. A futuro, se propone implementar la persistencia en una base de datos real para guardar los historiales y agregar un módulo de login para conectar directamente los roles con las pantallas de Observer.
+
+# Conclusiones
+Qué se aprendió:
+Durante el desarrollo de DomiJapanX comprendimos que los patrones de diseño no son estructuras teóricas aisladas, sino herramientas prácticas que trabajan en conjunto para mantener el código mantenible. Ver cómo State dispara notificaciones a través de Observer, mientras Command controla las modificaciones sobre productos armados con Builder y Decorator, demostró el valor real de programar contra interfaces y aplicar los principios SOLID. Asimismo, separar el núcleo del negocio mediante MVC nos permitió conectar tanto una vista de consola como una interfaz gráfica en Swing reutilizando exactamente la misma lógica y pasando las 53 pruebas unitarias.
+
+Qué se cambiaría del diseño:
+Si tuviéramos que iterar una segunda versión del proyecto, haríamos tres mejoras concretas:
+
+Ampliar el patrón Command: Actualmente solo las adiciones de productos pasan por comandos reversibles; extenderíamos el patrón para que también se pueda deshacer el cambio de descuentos o incluso soportar una pila de rehacer (Redo).
+
+Desacoplar el método de pago con Strategy: Así como los descuentos usan Strategy, modelaríamos los medios de pago (efectivo, tarjeta, transferencia) como estrategias independientes si en el futuro cada uno llegara a tener recargos o validaciones distintas.
+
+Persistencia y roles reales: Integrar una base de datos ligera y un módulo de autenticación para enlazar los casos de uso administrativos (cierre de caja histórico y control de usuarios) con el núcleo operativo ya construido.
