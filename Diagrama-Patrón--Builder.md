@@ -1,50 +1,61 @@
 ```mermaid
 classDiagram
+    class Producto {
+        <<interface>>
+        +getDescripcion() String
+        +getPrecio() double
+    }
+
     class Combo {
+        -nombre: String
         -platoPrincipal: Producto
         -bebida: Producto
         -acompanamiento: Producto
-        -Combo(BentoBoxBuilder b)
-        +getPrecioTotal() double
+        ~setPlatoPrincipal(Producto p) void
+        ~setBebida(Producto b) void
+        ~setAcompanamiento(Producto a) void
+        +estaCompleto() boolean
         +getDescripcion() String
+        +getPrecio() double
     }
 
     class ComboBuilder {
         <<interface>>
-        +buildPlato(Producto p) ComboBuilder
-        +buildBebida(Producto b) ComboBuilder
-        +buildAcompanamiento(Producto a) ComboBuilder
+        +buildPlato() void
+        +buildBebida() void
+        +buildAcompanamiento() void
         +getCombo() Combo
     }
 
     class BentoBoxBuilder {
-        -platoPrincipal: Producto
-        -bebida: Producto
-        -acompanamiento: Producto
+        -combo: Combo
         +BentoBoxBuilder()
-        +buildPlato(Producto p) BentoBoxBuilder
-        +buildBebida(Producto b) BentoBoxBuilder
-        +buildAcompanamiento(Producto a) BentoBoxBuilder
+        +buildPlato() void
+        +buildBebida() void
+        +buildAcompanamiento() void
         +getCombo() Combo
     }
 
     class DirectorArmado {
         -builder: ComboBuilder
         +DirectorArmado(ComboBuilder b)
-        +construirCombo() Combo
+        +setBuilder(ComboBuilder b) void
+        +armarCombo() Combo
     }
 
     class PedidoController {
         -modelo: Pedido
         -vista: IVista
         -historial: HistorialComandos
-        +ejecutarComando(Comando c)
+        +crearComboBentoBox() Combo
+        +agregarProducto(Producto p) void
     }
 
-    %% Relaciones exactas del diagrama
-    BentoBoxBuilder ..> Combo : «crea»
+    %% Relaciones exactas del código
+    Combo ..|> Producto : «implementa»
     BentoBoxBuilder ..|> ComboBuilder : «implementa»
-    DirectorArmado --> ComboBuilder : usa
+    BentoBoxBuilder ..> Combo : «crea»
+    DirectorArmado "1" o--> "1" ComboBuilder : usa
     PedidoController ..> DirectorArmado : invoca
 
     %% Etiquetas de roles teóricos del patrón
