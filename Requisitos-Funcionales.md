@@ -1,26 +1,19 @@
-Al asentarnos al contexto de una cafetería es necesario el poder definir los requerimientos funcionales del aplicativo para saber exactamente qué puede hacer este, con esto dicho a continuación se presentarán los correspondientes requerimientos:
+Al asentarnos en el contexto de **DomiJapanX** (cocina oculta de sushi), es necesario definir los requerimientos funcionales que delimitan exactamente las operaciones que ejecuta el sistema implementado:
 
 | RF | Requerimiento | Descripción | Prioridad |
 | :--- | :--- | :--- | :--- |
-| **RF-01** | Registro de personal | El software debe permitir el registro de usuarios operativos del local, tales como cajeros, despachadores y personal de cocina. | Alta |
-| **RF-02** | Inicio de sesión por tipo de usuario | El software debe permitir el ingreso de los usuarios previamente registrados y permitir el acceso a funciones dependiendo de su rol operativo. | Alta |
-| **RF-03** | Creación, modificación y cancelación de pedidos | El software debe permitir la creación de nuevos pedidos, así como su modificación y cancelación en tiempo real. | Alta |
-| **RF-04** | Registrar actividad | El software debe registrar y guardar un registro de la actividad y cambios desarrollados en los pedidos. | Alta |
-| **RF-05** | Creación de combos personalizados | El software debe permitir al usuario armar combos siguiendo una estructura paso a paso con muchas opciones. | Alta |
-| **RF-06** | Aviso automático por cambio de estado | El software debe generar un aviso automático a cocina, caja y despachador cuando cambia el estado de un pedido. | Alta |
-| **RF-07** | Generación de reporte de ventas | El software debe generar un reporte de ventas detallado para facilitar el cierre de caja. | Alta |
-| **RF-08** | Visualización de promociones temporales | El software debe permitir la visualización de las promociones activas filtradas por horario o por día. | Media |
-| **RF-09** | Gestión de adiciones opcionales | El software debe permitir agregar adiciones opcionales a bebidas y platos que modifican dinámicamente el precio y la descripción. | Alta |
-| **RF-10** | Configuración dinámica del menú | El software debe permitir la creación de distintos tipos de producto a partir de un menú configurable. | Alta |
-| **RF-11** | Actualización de estado del pedido | El software debe permitir a los usuarios operativos cambiar el estado del pedido (ej. en preparación, listo) para disparar las notificaciones. | Alta |
-| **RF-12** | Validación de armado de combos | El software debe validar que la selección paso a paso de los combos cumpla con las opciones configuradas antes de agregarlos a la orden. | Alta |
-| **RF-13** | Vistas basadas en roles | El software debe adaptar la información visualizada del pedido dependiendo del rol del usuario (caja, cocina o despachador). | Media |
-| **RF-14** | Aplicación automática de promociones | El software debe aplicar automáticamente los descuentos al pedido si este coincide con una promoción vigente por horario o por día. | Media |
-| **RF-15** | Ejecución del cierre de caja | El software debe procesar y consolidar todas las transacciones de la jornada para emitir el cierre de caja oficial. | Alta |
-| **RF-16** | Cálculo automático de totales | El software debe calcular y actualizar el costo total del pedido de manera automática según los productos bases y sus adiciones. | Alta |
-| **RF-17** | Gestión del catálogo de productos | El software debe permitir al administrador modificar y eliminar los diferentes tipos de producto del menú configurable. | Media |
-| **RF-18** | Historial de cierres de caja | El software debe almacenar y permitir la consulta de los reportes de ventas y cierres de caja generados en fechas anteriores. | Baja |
-| **RF-19** | Gestión de permisos y accesos | El software debe permitir al administrador asignar y modificar los roles de los empleados registrados para controlar el acceso al sistema. | Media |
+| **RF-01** | Gestión de múltiples pedidos | El software debe permitir la creación secuencial de múltiples pedidos independientes (`#1`, `#2`, `#3`...) con identificador único autogenerado. | Alta |
+| **RF-02** | Visualización de la carta | El software debe mostrar la carta disponible de Rollos Maki, adiciones opcionales, combos y promociones vigentes tanto en consola como en interfaz gráfica. | Alta |
+| **RF-03** | Personalización dinámica de platos | El software debe permitir agregar adiciones opcionales (como *Topping Tempura* y *Extra Salsa de Anguila*) a los rollos base, modificando dinámicamente su precio y descripción. | Alta |
+| **RF-04** | Armado de combos paso a paso | El software debe permitir ensamblar combos estructurados (como el *Bento Box*: plato principal, bebida y acompañamiento) siguiendo una secuencia ordenada de pasos. | Alta |
+| **RF-05** | Validación de integridad de combos | El software debe verificar que un combo cuente con todos sus componentes obligatorios completos antes de considerarlo válido dentro del pedido. | Alta |
+| **RF-06** | Cálculo automático de totales | El software debe calcular y actualizar automáticamente el subtotal, el ahorro por descuento y el total final del pedido cada vez que se agrega o retira un artículo. | Alta |
+| **RF-07** | Aplicación dinámica de promociones | El software debe permitir activar o desactivar estrategias de descuento intercambiables en tiempo real (como *Hora Feliz Sushi -10%* o *Sin Descuento*). | Media |
+| **RF-08** | Reversión de acciones (Deshacer) | El software debe encapsular la adición de productos en un historial que permita deshacer (*Undo*) la última acción realizada mientras el pedido admita modificaciones. | Alta |
+| **RF-09** | Control del ciclo de vida del pedido | El software debe gestionar las transiciones de estado del pedido (`RECIBIDO`, `EN PREPARACIÓN`, `DESPACHADO` y `CANCELADO`), bloqueando modificaciones o cancelaciones no permitidas según la etapa. | Alta |
+| **RF-10** | Aviso automático por cambio de estado | El software debe notificar automáticamente a las pantallas operativas (**Barra de Sushi**, **Despachador**, **Sistema de Caja** y la interfaz activa) cada vez que cambie el estado de un pedido. | Alta |
+| **RF-11** | Pago simulado y emisión de factura | El software debe permitir seleccionar un método de pago simulado (*Efectivo*, *Tarjeta* o *Nequi / Transferencia*) y generar una factura detallada, impidiendo facturar pedidos vacíos o cancelados. | Alta |
+| **RF-12** | Operación en consola e interfaz gráfica | El software debe ofrecer interacción completa tanto por consola como mediante una interfaz gráfica en Swing, operando ambas sobre el mismo núcleo de negocio. | Alta |
 
 <br>
 <div align="center">
