@@ -1,62 +1,77 @@
 ```mermaid
 sequenceDiagram
-    actor Cocina
+    actor Cocina as Cajero / Cocina
     participant GuiView as Gui View / Console View
     participant PedidoController as Pedido Controller
+    participant HistorialComandos as Historial Comandos
     participant Pedido
     participant EstadoActual as Estado Actual
-    participant PantallaBarraSushi as pantalla Barra Sushi
-    participant PantallaDespachador as pantalla despachador
+    participant PantallaBarraSushi as Pantalla Barra Sushi
+    participant PantallaDespachador as Pantalla Despachador
+    participant SistemaCaja as Sistema Caja
 
-    Cocina->>GuiView: Crear Pedido ()
-    GuiView->>PedidoController: agregar Producto(producto)
-    Pedido->>Pedido: notificar Observers()
-    Pedido->>PantallaBarraSushi: actualizar (this)
-    Pedido-->>Cocina: mostrar AlertaNotificacion("Nuevo pedido en cola")
+    Cocina->>GuiView: Nuevo Pedido ()
+    GuiView->>PedidoController: nuevoPedido()
+    PedidoController->>Pedido: new Pedido()
+    PedidoController-->>GuiView: mostrarAlertaNotificacion("Se inició el nuevo pedido #X")
+    PedidoController-->>GuiView: mostrarDetallePedido(Pedido)
+
+    Cocina->>GuiView: Agregar Producto (producto)
+    GuiView->>PedidoController: agregarProducto(producto)
+    PedidoController->>HistorialComandos: guardarComando(ComandoAgregarProducto)
+    HistorialComandos->>Pedido: agregarProducto(producto)
+    PedidoController-->>GuiView: mostrarDetallePedido(Pedido)
 
     Cocina->>GuiView: Clic Avanzar ()
-    GuiView->>PedidoController: avanzar Estado ()
-    PedidoController->>Pedido: avanzar ()
-    Pedido->>EstadoActual: avanzar (this)
-    EstadoActual->>Pedido: setEstado (Estado Preparacion)
-    Pedido->>Pedido: notificar Observers()
-    Pedido->>PantallaBarraSushi: actualizar (this)
-    Pedido->>PantallaDespachador: actualizar (this)
-    Pedido-->>Cocina: mostrar AlertaNotificacion("Pedido marcado como Listo")
+    GuiView->>PedidoController: avanzarEstado()
+    PedidoController->>Pedido: avanzar()
+    Pedido->>EstadoActual: avanzar(this)
+    EstadoActual->>Pedido: setEstado(EstadoPreparacion)
+    Pedido->>Pedido: notificarObservers()
+    Pedido->>PantallaBarraSushi: actualizar(this)
+    Pedido->>PantallaDespachador: actualizar(this)
+    Pedido->>SistemaCaja: actualizar(this)
+    Pedido->>PedidoController: actualizar(this)
+    PedidoController-->>GuiView: mostrarAlertaNotificacion("El pedido #X cambió a EN PREPARACIÓN.")
+    PedidoController-->>GuiView: mostrarDetallePedido(Pedido)
 ```
 ```mermaid
 sequenceDiagram
     actor Despachador
-    participant GuiView as Gui View
+    participant GuiView as Gui View / Console View
     participant PedidoController as Pedido Controller
     participant Pedido
     participant EstadoActual as Estado Actual
-    participant PantallaDespachador as pantalla despachador
-    participant PantallaBarraSushi as pantalla Barra Sushi
+    participant PantallaBarraSushi as Pantalla Barra Sushi
+    participant PantallaDespachador as Pantalla Despachador
     participant SistemaCaja as Sistema Caja
 
-    alt si el cliente cancela
-        Despachador->>GuiView: clic Cancelar ()
-        GuiView->>PedidoController: cancelar Pedido ()
-        PedidoController->>Pedido: cancelar ()
-        Pedido->>EstadoActual: cancelar (this)
-        EstadoActual->>Pedido: setEstado (Estado Cancelado)
-        Pedido->>Pedido: notificar Observers()
-        Pedido->>PantallaBarraSushi: actualizar (this)
-        Pedido->>PantallaDespachador: actualizar (this)
-        PedidoController-->>GuiView: mostrar Detalle Pedido (Pedido)
-        GuiView-->>Despachador: mostrar AlertaNotificacion("Pedido cancelado")
-    else si el pedido se despacha
-        Despachador->>GuiView: clic Despachar ()
-        GuiView->>PedidoController: avanzar Estado ()
-        PedidoController->>Pedido: avanzar ()
-        Pedido->>EstadoActual: avanzar (this)
-        EstadoActual->>Pedido: setEstado (Estado Despachado)
-        Pedido->>Pedido: notificar Observers()
-        Pedido->>PantallaDespachador: actualizar (this)
-        Pedido->>SistemaCaja: actualizar (this)
-        PedidoController-->>GuiView: mostrar Detalle Pedido (Pedido)
-        GuiView-->>Despachador: mostrar AlertaNotificacion("Pedido entregado al Repartidor")
+    alt Si el cliente cancela
+        Despachador->>GuiView: Clic Cancelar ()
+        GuiView->>PedidoController: cancelarPedido()
+        PedidoController->>Pedido: cancelar()
+        Pedido->>EstadoActual: cancelar(this)
+        EstadoActual->>Pedido: setEstado(EstadoCancelado)
+        Pedido->>Pedido: notificarObservers()
+        Pedido->>PantallaBarraSushi: actualizar(this)
+        Pedido->>PantallaDespachador: actualizar(this)
+        Pedido->>SistemaCaja: actualizar(this)
+        Pedido->>PedidoController: actualizar(this)
+        PedidoController-->>GuiView: mostrarAlertaNotificacion("El pedido #X cambió a CANCELADO.")
+        PedidoController-->>GuiView: mostrarDetallePedido(Pedido)
+    else Si el pedido se despacha
+        Despachador->>GuiView: Clic Despachar ()
+        GuiView->>PedidoController: avanzarEstado()
+        PedidoController->>Pedido: avanzar()
+        Pedido->>EstadoActual: avanzar(this)
+        EstadoActual->>Pedido: setEstado(EstadoDespachado)
+        Pedido->>Pedido: notificarObservers()
+        Pedido->>PantallaBarraSushi: actualizar(this)
+        Pedido->>PantallaDespachador: actualizar(this)
+        Pedido->>SistemaCaja: actualizar(this)
+        Pedido->>PedidoController: actualizar(this)
+        PedidoController-->>GuiView: mostrarAlertaNotificacion("El pedido #X cambió a DESPACHADO.")
+        PedidoController-->>GuiView: mostrarDetallePedido(Pedido)
     end
 ```
 Código desarrollado a partir de Gemini tomando de base los diagramas hechos a mano
