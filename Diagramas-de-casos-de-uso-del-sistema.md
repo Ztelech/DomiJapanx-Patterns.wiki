@@ -1,4 +1,4 @@
-### 1. Operación Dual e Interfaz de Carta (`RF-02`, `RF-12`)
+### 1. Operación Dual e Interfaz de Carta (RF02 y RF12)
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
     UC4 -. "«Include»" .-> UC5
 ```
 
-### 2. Personalización de Platos y Armado de Combos (`RF-03`, `RF-04`, `RF-05`)
+### 2. Personalización de Platos y Armado de Combos (RF03, RF04 y RF05)
 
 ```mermaid
 flowchart LR
@@ -47,7 +47,7 @@ flowchart LR
     UC4 -. "«Include»" .-> UC5
 ```
 
-### 3. Gestión del Pedido, Descuentos y Deshacer (`RF-01`, `RF-06`, `RF-07`, `RF-08`)
+### 3. Gestión del Pedido, Descuentos y Deshacer (RF01, RF06, RF07 y RF08)
 
 ```mermaid
 flowchart LR
@@ -72,7 +72,7 @@ flowchart LR
     UC4 -. "«Include»" .-> UC5
 ```
 
-### 4. Ciclo de Vida del Pedido y Notificaciones (`RF-09`, `RF-10`)
+### 4. Ciclo de Vida del Pedido y Notificaciones (RF09 y RF10)
 
 ```mermaid
 flowchart LR
@@ -100,7 +100,7 @@ flowchart LR
     UC3 -. "«Include»" .-> UC4
 ```
 
-### 5. Facturación Simulada y Auditoría de Caja (`RF-11`, `RF-10`)
+### 5. Facturación Simulada y Auditoría de Caja (RF11 y RF10)
 
 ```mermaid
 flowchart LR
