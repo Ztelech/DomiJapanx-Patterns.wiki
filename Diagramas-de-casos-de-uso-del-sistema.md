@@ -1,138 +1,129 @@
+### 1. Operación Dual e Interfaz de Carta (`RF-02`, `RF-12`)
+
 ```mermaid
 flowchart LR
-    Administrador([Administrador])
-    UsuarioOperativo([Usuario Operativo])
+    Operador([Operador])
     Sistema([Sistema])
 
-    subgraph "Inicio de sesión"
-        UC1(Restablecer credenciales)
-        UC2(Iniciar Sesión por tipo de usuario)
-        UC3(Registrar acceso)
-        UC4(Bloquear usuario inactivo)
-        UC5(Gestionar registro de personal)
-        UC6(Asignar/Modificar roles y permisos)
+    subgraph "Interfaz Dual y Consulta de Carta"
+        UC1(Seleccionar modo de ejecución al iniciar)
+        UC2(Operar mediante interfaz de Consola)
+        UC3(Operar mediante interfaz gráfica Swing)
+        UC4(Visualizar carta de rollos, combos y promociones)
+        UC5(Formatear vista unificada del menú)
     end
 
-    Administrador --- UC2
-    Administrador --- UC5
-    UsuarioOperativo --- UC2
-    Sistema --- UC3
+    Operador --- UC1
+    Operador --- UC4
+    Sistema --- UC5
 
-    UC1 -. "<<Extends>>" .-> UC2
-    UC2 -. "<<Include>>" .-> UC3
-    UC4 -. "<<Extends>> (por inactividad)" .-> UC5
-    UC5 -. "<<Include>>" .-> UC6
+    UC2 -. "«Extend» (Modo texto)" .-> UC1
+    UC3 -. "«Extend» (Modo ventana)" .-> UC1
+    UC4 -. "«Include»" .-> UC5
 ```
 
+### 2. Personalización de Platos y Armado de Combos (`RF-03`, `RF-04`, `RF-05`)
+
 ```mermaid
 flowchart LR
-    Administrador([Administrador])
+    Operador([Operador Consola / GUI])
     Sistema([Sistema])
 
-    subgraph "Catalogo"
-        UC1(Modificar/Eliminar productos)
-        UC2(Crear/Configurar menu base)
-        UC3(Validar integridad del Catalogo)
-        UC4(Gestionar adiciones opcionales)
-        UC5(Actualizar precios y descripciones dinamicamente)
+    subgraph "Personalización y Armado de Productos"
+        UC1(Seleccionar rollo maki base)
+        UC2(Agregar adiciones opcionales - Decorator)
+        UC3(Actualizar precio y descripción dinámicamente)
+        UC4(Armar combo Bento Box paso a paso - Builder)
+        UC5(Validar integridad del combo completo)
     end
 
-    Administrador --- UC2
-    Administrador --- UC4
+    Operador --- UC1
+    Operador --- UC4
     Sistema --- UC3
     Sistema --- UC5
 
-    UC1 -. "<<Extends>> (Si el producto ya existe)" .-> UC2
-    UC2 -. "<<Include>>" .-> UC3
-    UC4 -. "<<Extends>> (Personalizacion de producto)" .-> UC2
-    UC4 -. "<<Include>>" .-> UC5
+    UC2 -. "«Extend» (Si elige tempura o salsa)" .-> UC1
+    UC2 -. "«Include»" .-> UC3
+    UC4 -. "«Include»" .-> UC5
 ```
+
+### 3. Gestión del Pedido, Descuentos y Deshacer (`RF-01`, `RF-06`, `RF-07`, `RF-08`)
 
 ```mermaid
 flowchart LR
-    Cajero([Cajero])
-    Despachador([Despachador])
+    Cajero([Cajero / Operador])
     Sistema([Sistema])
 
-    subgraph "Gestión de Pedidos"
-        UC1(Armar combo paso a paso)
-        UC2(Validar Reglas del armado de combos)
-        UC3(Cancelar pedido)
-        UC4(Crear nuevo pedido)
-        UC5(Calcular costo total automatico)
-        UC6(Modificar pedido en curso)
-        UC7(Aplicar descuento promocional)
+    subgraph "Gestión del Pedido"
+        UC1(Crear nuevo pedido secuencial)
+        UC2(Agregar producto o combo al pedido)
+        UC3(Deshacer última acción Undo - Command)
+        UC4(Aplicar estrategia de descuento - Strategy)
+        UC5(Calcular subtotal, ahorro y total automático)
     end
 
-    Cajero --- UC4
-    Despachador --- UC4
-    Sistema --- UC2
-    Sistema --- UC5
-    Sistema --- UC7
-
-    UC1 -. "<<Include>>" .-> UC2
-    UC1 -. "<<Extends>> (Si selecciona opcion combo)" .-> UC4
-    UC3 -. "<<Extends>> (Si el cliente desiste)" .-> UC4
-    UC4 -. "<<Include>>" .-> UC5
-    UC6 -. "<<Extends>> (Si el cliente cambia de opinion)" .-> UC4
-    UC7 -. "<<Extends>> (Si coincide horario/dia)" .-> UC4
-```
-
-```mermaid
-flowchart LR
-    Cocina([Cocina])
-    Cajero([Cajero])
-    Despachador([Despachador])
-    Sistema([Sistema])
-
-    subgraph "Flujo y Notificación"
-        UC1(Revertir estado de pedido)
-        UC2(Actualizar estado del pedido)
-        UC3(Disparar aviso automatico)
-        UC4(Registrar cambio en bitacora de actividad)
-        UC5(Filtrar vista Visual por rol)
-        UC6(Visualizar tablero de pedidos)
-    end
-
-    Cocina --- UC2
-    Cocina --- UC6
+    Cajero --- UC1
     Cajero --- UC2
-    Cajero --- UC6
+    Cajero --- UC4
+    Sistema --- UC5
+
+    UC2 -. "«Include»" .-> UC5
+    UC3 -. "«Extend» (Si hay error al agregar)" .-> UC2
+    UC4 -. "«Include»" .-> UC5
+```
+
+### 4. Ciclo de Vida del Pedido y Notificaciones (`RF-09`, `RF-10`)
+
+```mermaid
+flowchart LR
+    Cocina([Cocina / Barra Sushi])
+    Despachador([Despachador])
+    Cajero([Cajero])
+    Sistema([Sistema])
+
+    subgraph "Ciclo de Vida y Notificaciones"
+        UC1(Avanzar estado del pedido - State)
+        UC2(Cancelar pedido)
+        UC3(Notificar pantallas y caja en tiempo real - Observer)
+        UC4(Actualizar detalle en interfaz activa)
+    end
+
+    Cocina --- UC1
+    Despachador --- UC1
     Despachador --- UC2
-    Despachador --- UC6
+    Cajero --- UC2
     Sistema --- UC3
     Sistema --- UC4
 
-    UC1 -. "<<Extends>> (En caso de error humano)" .-> UC2
-    UC2 -. "<<Include>>" .-> UC3
-    UC2 -. "<<Include>>" .-> UC4
-    UC5 -. "<<Extends>> (Adapta UI segun area)" .-> UC6
+    UC1 -. "«Include»" .-> UC3
+    UC2 -. "«Include»" .-> UC3
+    UC3 -. "«Include»" .-> UC4
 ```
+
+### 5. Facturación Simulada y Auditoría de Caja (`RF-11`, `RF-10`)
 
 ```mermaid
 flowchart LR
-    Administrador([Administrador])
     Cajero([Cajero])
     Sistema([Sistema])
 
-    subgraph "Caja y Reportes"
-        UC1(Consultar historial de Cierres)
-        UC2(Exportar reporte historico)
-        UC3(Visualizar promociones temporales)
-        UC4(Ejecutar cierre de caja oficial)
-        UC5(Procesar y consolidar transacciones del dia)
-        UC6(Generar reporte detallado de ventas)
+    subgraph "Facturación y Auditoría de Caja"
+        UC1(Seleccionar método de pago simulado)
+        UC2(Registrar pago y emitir factura de venta)
+        UC3(Validar pedido no vacío ni cancelado)
+        UC4(Bloquear modificaciones tras el pago)
+        UC5(Registrar eventos de caja en auditoria.log)
     end
 
-    Administrador --- UC1
-    Cajero --- UC3
-    Cajero --- UC4
+    Cajero --- UC1
+    Cajero --- UC2
+    Sistema --- UC3
+    Sistema --- UC4
     Sistema --- UC5
-    Sistema --- UC6
 
-    UC2 -. "<<Extends>> (Para contabilidad externa)" .-> UC1
-    UC4 -. "<<Include>>" .-> UC5
-    UC4 -. "<<Include>>" .-> UC6
+    UC2 -. "«Include»" .-> UC1
+    UC2 -. "«Include»" .-> UC3
+    UC2 -. "«Include»" .-> UC4
 ```
 
 Código desarrollado a partir de Gemini tomando de base los diagramas hechos a mano
