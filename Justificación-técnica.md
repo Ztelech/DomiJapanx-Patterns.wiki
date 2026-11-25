@@ -22,7 +22,7 @@ Por otro lado, la propia dinámica del restaurante también se enfrenta al reto 
 
 # Descripción de patrones
 ## Builder
-Es un patrón creacional que permite crear un objeto complejo paso a paso, separando por una parte la forma en que hace el armado y por otra el producto final, sirve cuando para un combo son elementos obligatorias y varios opcionales, así el producto final que es el combo se arma de manera ordenada hasta entregarlo completo.
+Es un patrón creacional que permite crear un objeto complejo paso a paso, separando por una parte la forma en que se hace el armado y por otra el producto final, sirve cuando para un combo son elementos obligatorias y varios opcionales, así el producto final que es el combo se arma de manera ordenada hasta entregarlo completo.
 
 ## Command:
 Es un patrón de comportamiento que convierte una solicitud o acción (como agregar un producto a un pedido) en un objeto independiente que contiene toda la información necesaria para ejecutarse. Al tratar las acciones como objetos, es posible guardarlas en una pila (historial), ejecutarlas en diferido y, lo más importante en nuestro caso, deshacerlas de manera segura.
@@ -99,7 +99,7 @@ Las interfaces que usamos son muy específicas y no obligan a ninguna clase a im
 El núcleo de nuestro negocio (la clase Pedido) no depende de cosas concretas, sino de abstracciones. Pedido no sabe qué es una "PantallaCaja" ni un "DescuentoHoraFeliz", él solo interactúa con las interfaces PedidoObserver y DescuentoStrategy, haciendo que el sistema sea muy flexible a cambios.
 
 ## Aplicación SOLID en Builder
-Cumple en primer lugar con Single Responsability al separar la lógica de armado  de los datos propios del combo, cumple también con Open/Closed ya que permite crear nuevos tipos de combos sin cambiar los que ya estaban.
+Cumple en primer lugar con Single Responsibility al separar la lógica de armado  de los datos propios del combo, cumple también con Open/Closed ya que permite crear nuevos tipos de combos sin cambiar los que ya estaban.
 
 ## Aplicación SOLID en Decorator
 Cumple con Open/Closed  al permitir agregar nuevas adiciones sin tocar los platos base, con Single Responsability porque cada adición solo calcula su propio costo y nombre, y con Liskov Substitution porque un plato con extras puede usarse en cualquier parte del sistema igual que un plato normal.
@@ -117,7 +117,7 @@ La principal ventaja es que desacopla completamente el modelo de la vista. Esto 
 ## Desventaja Observer:
 Si las actualizaciones de estado llegan a ser demasiado frecuentes o hay una cantidad excesiva de observadores suscritos a un mismo pedido, se podria generar un impacto en el rendimiento al tener que ejecutar todas las actualizaciones en cascada. Tambien, al estar las notificaciones tan desacopladas, a veces resulta un poco mas dificil rastrear el flujo exacto de ejecucion a la hora de depurar errores, ya que el pedido lanza el aviso a ciegas sin saber que clases lo estan recibiendo.
 
-## Desventaja Strategy:
+## Ventaja Strategy:
 Su mayor beneficio es que elimina por completo todos los bloques condicionales if/else gigantes a la hora de calcular el subtotal y cobrar. Esto hace que meter nuevas promociones estacionales sea un proceso super seguro y rapido, ya que cada formula matematica queda totalmente aislada en su propio archivo, evitando que un simple error de tipeo en un descuento nuevo termine rompiendo las facturas del resto del sistema.
 
 ## Desventaja Strategy:
