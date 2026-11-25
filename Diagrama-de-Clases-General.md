@@ -298,3 +298,4 @@ classDiagram
     DescuentoHoraFelizSushi ..|> DescuentoStrategy
     SinDescuento ..|> DescuentoStrategy
 ```
+Utilización de gemini para pasar el diagrama de clases general a código mermaid
