@@ -10,7 +10,11 @@ classDiagram
             -modelo: Pedido
             -vista: IVista
             -historial: HistorialComandos
+            -observersRegistrados: List~PedidoObserver~
+            -pedidoPagado: boolean
             +iniciar() void
+            +registrarObserver(PedidoObserver observer) void
+            +getPedidoActual() Pedido
             +crearRolloMaki(String nombre, double precioBase, boolean conTempura, int extrasSalsaAnguila) Producto
             +crearComboBentoBox() Combo
             +agregarProducto(Producto p) void
@@ -18,6 +22,8 @@ classDiagram
             +aplicarDescuento(DescuentoStrategy d) void
             +avanzarEstado() void
             +cancelarPedido() void
+            +pagarPedido(String metodoPago) boolean
+            +nuevoPedido() void
             +actualizar(Pedido p) void
         }
 
@@ -40,12 +46,14 @@ classDiagram
             +mostrarMenu() void
             +mostrarDetallePedido(Pedido p) void
             +mostrarAlertaNotificacion(String msj) void
+            +mostrarFactura(Pedido p, String metodoPago) void
         }
 
         class ConsolaView {
             +mostrarMenu() void
             +mostrarDetallePedido(Pedido p) void
             +mostrarAlertaNotificacion(String msj) void
+            +mostrarFactura(Pedido p, String metodoPago) void
         }
 
         class GuiView {
@@ -58,11 +66,13 @@ classDiagram
             +mostrarMenu() void
             +mostrarDetallePedido(Pedido p) void
             +mostrarAlertaNotificacion(String msj) void
+            +mostrarFactura(Pedido p, String metodoPago) void
         }
 
         class FormatoPedido {
             ~carta()$ String
             ~detalle(Pedido p)$ String
+            ~factura(Pedido p, String metodoPago)$ String
         }
     }
 
@@ -144,6 +154,9 @@ classDiagram
             +notificarObservers() void
             +agregarProducto(Producto p) void
             +removerProducto(Producto p) boolean
+            +getProductos() List~Producto~
+            +getCombos() List~Combo~
+            +getCantidadArticulos() int
             +setDescuento(DescuentoStrategy d) void
             +calcularSubtotal() double
             +calcularTotal() double
@@ -158,129 +171,4 @@ classDiagram
             +actualizar(Pedido p) void
         }
         class PantallaDespachador {
-            +actualizar(Pedido p) void
-        }
-        class SistemaCaja {
-            +actualizar(Pedido p) void
-        }
-
-        %% 5. Patrón Decorator
-        class Producto {
-            <<interface>>
-            +getDescripcion() String
-            +getPrecio() double
-        }
-        class RolloMakiBase {
-            -nombre: String
-            -precioBase: double
-            +getNombre() String
-            +getPrecioBase() double
-            +getDescripcion() String
-            +getPrecio() double
-        }
-        class AdicionDecorator {
-            <<abstract>>
-            -productoEnvuelto: Producto
-            #getProductoEnvuelto() Producto
-            +getDescripcion() String
-            +getPrecio() double
-        }
-        class ExtraSalsaAnguila {
-            +getCostoAdicion()$ double
-            +getDescripcion() String
-            +getPrecio() double
-        }
-        class ToppingTempura {
-            +getCostoAdicion()$ double
-            +getDescripcion() String
-            +getPrecio() double
-        }
-
-        %% 6. Patrón Builder
-        class Combo {
-            -nombre: String
-            -platoPrincipal: Producto
-            -bebida: Producto
-            -acompanamiento: Producto
-            ~setPlatoPrincipal(Producto p) void
-            ~setBebida(Producto b) void
-            ~setAcompanamiento(Producto a) void
-            +estaCompleto() boolean
-            +getDescripcion() String
-            +getPrecio() double
-        }
-        class ComboBuilder {
-            <<interface>>
-            +buildPlato() void
-            +buildBebida() void
-            +buildAcompanamiento() void
-            +getCombo() Combo
-        }
-        class BentoBoxBuilder {
-            -combo: Combo
-            +buildPlato() void
-            +buildBebida() void
-            +buildAcompanamiento() void
-            +getCombo() Combo
-        }
-        class DirectorArmado {
-            -builder: ComboBuilder
-            +setBuilder(ComboBuilder b) void
-            +armarCombo() Combo
-        }
-    }
-
-    %% ==========================================
-    %% RELACIONES ARQUITECTURALES
-    %% ==========================================
-
-    %% MVC
-    PedidoController --> IVista : actualiza
-    PedidoController --> Pedido : orquesta
-    PedidoController ..|> PedidoObserver : implementa
-    ConsolaView ..|> IVista
-    GuiView ..|> IVista
-    ConsolaView ..> FormatoPedido : usa
-    GuiView ..> FormatoPedido : usa
-
-    %% Command
-    PedidoController *-- HistorialComandos : usa
-    PedidoController ..> ComandoAgregarProducto : crea
-    HistorialComandos o-- Comando : apila
-    ComandoAgregarProducto ..|> Comando
-    ComandoAgregarProducto --> Pedido : receptor
-    ComandoAgregarProducto --> Producto : agrega/remueve
-
-    %% State
-    Pedido o-- EstadoPedido : estado actual
-    EstadoRecibido ..|> EstadoPedido
-    EstadoPreparacion ..|> EstadoPedido
-    EstadoDespachado ..|> EstadoPedido
-    EstadoCancelado ..|> EstadoPedido
-
-    %% Observer
-    Pedido o-- PedidoObserver : notifica a
-    PantallaBarraSushi ..|> PedidoObserver
-    PantallaDespachador ..|> PedidoObserver
-    SistemaCaja ..|> PedidoObserver
-
-    %% Decorator
-    RolloMakiBase ..|> Producto
-    AdicionDecorator ..|> Producto
-    AdicionDecorator o-- Producto : envuelve
-    ExtraSalsaAnguila --|> AdicionDecorator
-    ToppingTempura --|> AdicionDecorator
-    Pedido o-- Producto : contiene
-
-    %% Builder
-    Combo ..|> Producto
-    ComboBuilder ..> Combo : crea
-    BentoBoxBuilder ..|> ComboBuilder
-    DirectorArmado o-- ComboBuilder : usa
-    Pedido o-- Combo : contiene
-    PedidoController ..> DirectorArmado : invoca
-
-    %% Strategy
-    Pedido o-- DescuentoStrategy : usa
-    DescuentoHoraFelizSushi ..|> DescuentoStrategy
-    SinDescuento ..|> DescuentoStrategy
+            +actualizar(Pedido
