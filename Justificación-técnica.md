@@ -75,13 +75,12 @@ Se consideró usar el patrón Memento para guardar una "fotografía" completa de
 ## Aplicación SOLID en State:
 Cumple con Responsabilidad Única (SRP) porque cada estado (EstadoRecibido, EstadoPreparacion, etc.) encapsula únicamente las reglas y transiciones de su etapa. Cumple con Abierto/Cerrado (OCP) ya que se pueden agregar nuevos estados creando clases nuevas sin tocar las existentes ni la clase Pedido, y con Sustitución de Liskov (LSP) e Inversión de Dependencias (DIP) porque Pedido depende únicamente de la interfaz EstadoPedido.
 
+## Aplicación SOLID en Command:
+Cumple con Responsabilidad Única (SRP) al separar la lógica de quién solicita la acción (PedidoController), quién la registra (HistorialComandos) y quién la ejecuta (Pedido). Cumple con Abierto/Cerrado (OCP) porque permite crear nuevos comandos (por ejemplo, ComandoAplicarDescuento o ComandoRemoverProducto) sin modificar HistorialComandos, y con Inversión de Dependencias (DIP) porque el historial depende únicamente de la abstracción Comando.
 
 ## S-Responsabilidad única:
 
 Tanto en Observer como en Strategy se ve este principio muy claro en nuestro código. Cada pantalla (como PantallaBarraSushi) solo se encarga de mostrar su propia actualización, y cada descuento (como DescuentoHoraFelizSushi) solo hace su propia matemática. El pedido no se pone a hacer el trabajo visual ni matemático de los demás.
-
-## Aplicación SOLID en Command:
-Cumple con Responsabilidad Única (SRP) al separar la lógica de quién solicita la acción (PedidoController), quién la registra (HistorialComandos) y quién la ejecuta (Pedido). Cumple con Abierto/Cerrado (OCP) porque permite crear nuevos comandos (por ejemplo, ComandoAplicarDescuento o ComandoRemoverProducto) sin modificar HistorialComandos, y con Inversión de Dependencias (DIP) porque el historial depende únicamente de la abstracción Comando.
 
 ## O—Abierto/Cerrado:
 
