@@ -91,7 +91,7 @@ public class ExtraSalsaAnguila extends AdicionDecorator {
 ### 2.3. Strategy *(Comportamiento)*
 
 - **Roles en el código:**
-  - Strategy (DescuentoStrategy):** Interfaz con double aplicarDescuento(double subtotal).
+  - Strategy (DescuentoStrategy): Interfaz con double aplicarDescuento(double subtotal).
   - ConcreteStrategies:
      SinDescuento: retorna el subtotal sin cambios (actúa como estrategia por defecto en Pedido para evitar comprobaciones de null).
      DescuentoHoraFelizSushi: aplica un porcentaje configurable (por defecto 10.0%), validando rango 0–100 y subtotal >= 0.
