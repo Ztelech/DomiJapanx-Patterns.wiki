@@ -340,4 +340,4 @@ classDiagram
 | **Decorator** | Estructural | Combinar y repetir adiciones (*Tempura*, *Salsa de Anguila*) sin explosión de subclases | `Producto`, `RolloMakiBase`, `AdicionDecorator`, `ToppingTempura`, `ExtraSalsaAnguila` | OCP, SRP, LSP |
 | **Strategy** | Comportamiento | Intercambiar políticas de descuento (*Sin descuento* / *Hora Feliz -10%*) en vivo | `Pedido`, `DescuentoStrategy`, `SinDescuento`, `DescuentoHoraFelizSushi` | OCP, SRP, DIP |
 | **State** | Comportamiento | Controlar transiciones y bloqueos del ciclo de vida del pedido sin `if/switch` | `Pedido`, `EstadoPedido`, `EstadoRecibido`, `EstadoPreparacion`, `EstadoDespachado`, `EstadoCancelado` | SRP, OCP, LSP |
-| **Observer** | Comportamiento | Notificar automáticamente cambios de estado a pantallas, auditoría (`auditoria.log`) y vista | `Pedido`, `PedidoObserver`, `PantallaBarraSushi`, `PantallaDespachador`, `SistemaCaja`, `PedidoController
+| **Observer** | Comportamiento | Notificar automáticamente cambios de estado a pantallas, auditoría (`auditoria.log`) y vista | `Pedido`, `PedidoObserver`, `PantallaBarraSushi`, `PantallaDespachador`, `SistemaCaja`, `PedidoController| ISP, DIP |
