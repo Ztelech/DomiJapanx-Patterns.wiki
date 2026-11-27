@@ -29,9 +29,9 @@ El sistema **DomiJapanX (Cocina Oculta)** separa responsabilidades mediante el p
 ```mermaid
 classDiagram
     class DirectorArmado {
-        -builder: ComboBuilder
-        +DirectorArmado(builder: ComboBuilder)
-        +setBuilder(builder: ComboBuilder) void
+        -ComboBuilder builder
+        +DirectorArmado(ComboBuilder builder)
+        +setBuilder(ComboBuilder builder) void
         +armarCombo() Combo
     }
     class ComboBuilder {
@@ -42,17 +42,17 @@ classDiagram
         +getCombo() Combo
     }
     class BentoBoxBuilder {
-        -combo: Combo
+        -Combo combo
         +buildPlato() void
         +buildBebida() void
         +buildAcompanamiento() void
         +getCombo() Combo
     }
     class Combo {
-        -nombre: String
-        -platoPrincipal: Producto
-        -bebida: Producto
-        -acompanamiento: Producto
+        -String nombre
+        -Producto platoPrincipal
+        -Producto bebida
+        -Producto acompanamiento
         +estaCompleto() boolean
         +getDescripcion() String
         +getPrecio() double
@@ -92,25 +92,25 @@ classDiagram
         +getPrecio() double
     }
     class RolloMakiBase {
-        -nombre: String
-        -precioBase: double
+        -String nombre
+        -double precioBase
         +getDescripcion() String
         +getPrecio() double
     }
     class AdicionDecorator {
         <<abstract>>
-        -productoEnvuelto: Producto
+        -Producto productoEnvuelto
         #getProductoEnvuelto() Producto
         +getDescripcion() String
         +getPrecio() double
     }
     class ToppingTempura {
-        -COSTO_ADICION: double = 2.00
+        -double COSTO_ADICION
         +getDescripcion() String
         +getPrecio() double
     }
     class ExtraSalsaAnguila {
-        -COSTO_ADICION: double = 1.50
+        -double COSTO_ADICION
         +getDescripcion() String
         +getPrecio() double
     }
@@ -145,23 +145,22 @@ classDiagram
 ```mermaid
 classDiagram
     class Pedido {
-        <<Context>>
-        -descuento: DescuentoStrategy
-        +setDescuento(d: DescuentoStrategy) void
+        -DescuentoStrategy descuento
+        +setDescuento(DescuentoStrategy d) void
         +calcularSubtotal() double
         +calcularTotal() double
         +calcularAhorro() double
     }
     class DescuentoStrategy {
         <<interface>>
-        +aplicarDescuento(subtotal: double) double
+        +aplicarDescuento(double subtotal) double
     }
     class SinDescuento {
-        +aplicarDescuento(subtotal: double) double
+        +aplicarDescuento(double subtotal) double
     }
     class DescuentoHoraFelizSushi {
-        -porcentaje: double
-        +aplicarDescuento(subtotal: double) double
+        -double porcentaje
+        +aplicarDescuento(double subtotal) double
     }
     Pedido --> DescuentoStrategy : delega
     SinDescuento ..|> DescuentoStrategy
